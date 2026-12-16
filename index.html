@@ -3,36 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C9 UZAIR | Institutional Quotex Funded Capital ($500 – $10,000)</title>
+  <title>C9 UZAIR | Funded Binary &amp; Quotex Capital ($500 – $10,000)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #070B14;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #090b1a 48%, #05060f 100%);
       color: #F8FAFC;
+      min-height: 100vh;
       overflow-x: hidden;
     }
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(51, 65, 85, 0.65);
+    .glass-box {
+      background: rgba(17, 21, 48, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
     }
-    .glass-card-active {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid #10B981;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.22);
+    .neon-btn {
+      background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.45);
     }
-    .hero-glow {
-      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(7, 11, 20, 0) 68%);
+    .neon-btn:hover {
+      filter: brightness(1.08);
+    }
+    .cyan-pill {
+      background: linear-gradient(90deg, #22d3ee 0%, #3b82f6 100%);
+    }
+    .broker-card {
+      background: rgba(15, 19, 42, 0.9);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      transition: all 0.2s ease;
+    }
+    .broker-card.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
     }
     @keyframes ticker {
       0% { transform: translateX(0); }
@@ -41,759 +54,500 @@
     .animate-ticker {
       display: flex;
       width: max-content;
-      animation: ticker 28s linear infinite;
+      animation: ticker 24s linear infinite;
     }
-    .animate-ticker:hover {
-      animation-play-state: paused;
-    }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #070B14; }
-    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="antialiased pb-16">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/50 text-white text-xs font-semibold shadow-2xl">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-indigo-950 border border-cyan-400/60 text-white text-xs font-bold shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
     <span id="toast-msg">Copied!</span>
   </div>
 
-  <!-- Live Market Ticker Bar -->
-  <div class="bg-slate-950 border-b border-slate-800/90 py-1.5 overflow-hidden text-[11px] font-mono-num">
-    <div class="animate-ticker gap-8 px-4">
-      <div class="flex items-center gap-2"><span class="text-slate-400">EUR/USD OTC</span><span class="text-emerald-400 font-bold">93% PAYOUT</span><span class="text-emerald-500">+0.18%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">GBP/JPY OTC</span><span class="text-emerald-400 font-bold">91% PAYOUT</span><span class="text-emerald-500">+0.42%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">BTC/USD</span><span class="text-amber-400 font-bold">88% PAYOUT</span><span class="text-emerald-500">+1.25%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">XAU/USD (GOLD)</span><span class="text-emerald-400 font-bold">90% PAYOUT</span><span class="text-rose-400">-0.11%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">USD/JPY OTC</span><span class="text-emerald-400 font-bold">92% PAYOUT</span><span class="text-emerald-500">+0.09%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">C9 UZAIR DESK</span><span class="text-sky-400 font-bold">INSTANT BINANCE PAY ACTIVE</span></div>
-      <!-- Duplicate for seamless loop -->
-      <div class="flex items-center gap-2"><span class="text-slate-400">EUR/USD OTC</span><span class="text-emerald-400 font-bold">93% PAYOUT</span><span class="text-emerald-500">+0.18%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">GBP/JPY OTC</span><span class="text-emerald-400 font-bold">91% PAYOUT</span><span class="text-emerald-500">+0.42%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">BTC/USD</span><span class="text-amber-400 font-bold">88% PAYOUT</span><span class="text-emerald-500">+1.25%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">XAU/USD (GOLD)</span><span class="text-emerald-400 font-bold">90% PAYOUT</span><span class="text-rose-400">-0.11%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">USD/JPY OTC</span><span class="text-emerald-400 font-bold">92% PAYOUT</span><span class="text-emerald-500">+0.09%</span></div>
-      <div class="flex items-center gap-2"><span class="text-slate-400">C9 UZAIR DESK</span><span class="text-sky-400 font-bold">INSTANT BINANCE PAY ACTIVE</span></div>
+  <!-- Top Ticker Bar (Like Video) -->
+  <div class="bg-[#070917] border-b border-indigo-500/20 py-1.5 overflow-hidden text-[11px] font-medium">
+    <div class="animate-ticker gap-8 px-4 text-slate-300">
+      <span>⚡ Instant Payouts &amp; Activation</span>
+      <span>🛡️ Officially Verified Trading Platform</span>
+      <span>🔒 100% Secure Binance Pay Checkout</span>
+      <span>💎 C9 UZAIR Funded Accounts ($500 – $10,000)</span>
+      <span>⚡ Instant Payouts &amp; Activation</span>
+      <span>🛡️ Officially Verified Trading Platform</span>
+      <span>🔒 100% Secure Binance Pay Checkout</span>
+      <span>💎 C9 UZAIR Funded Accounts ($500 – $10,000)</span>
     </div>
   </div>
 
-  <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B14]/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/20 transition">
-          <i data-lucide="candlestick-chart" class="w-5 h-5"></i>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#090b1a]/90 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 p-[1.5px]">
+          <div class="w-full h-full bg-[#0b0e23] rounded-[10px] flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L20 19H4L12 3Z" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M9 14L12 9L15 14" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
         <div class="leading-tight">
-          <span class="font-extrabold tracking-tight text-white text-sm sm:text-base block">C9 UZAIR</span>
-          <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold block">Quotex Funded Desk</span>
+          <div class="font-extrabold text-base tracking-tight bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+            C9 UZAIR
+          </div>
+          <div class="text-[11px] font-semibold text-indigo-300">Funded Binary Desk</div>
         </div>
-      </a>
+      </div>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-400">
-        <a href="#challenges" class="hover:text-white transition">Funding Tiers</a>
-        <a href="#operations" class="hover:text-white transition">Desk Systems</a>
-        <a href="#referral-hub" class="hover:text-emerald-400 transition flex items-center gap-1.5">
-          <span>2-Invite $1,000 Free</span>
-          <span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded">FREE</span>
-        </a>
-        <a href="#calculator" class="hover:text-white transition">Payout Simulator</a>
-        <a href="#orders" class="hover:text-white transition">Orders &amp; Status</a>
-      </nav>
-
-      <div class="flex items-center gap-2.5">
-        <div class="bg-slate-900 border border-slate-800 p-1 rounded-lg flex items-center text-xs font-semibold">
-          <button id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition">USD</button>
-          <button id="btn-pkr" onclick="setCurrency('PKR')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">PKR</button>
-        </div>
-
-        <button id="nav-auth-btn" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-3 py-2 rounded-lg transition">
-          <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span id="nav-auth-label">Sign In / ID</span>
+      <div class="flex items-center gap-2">
+        <button onclick="openCheckoutModal(0)" class="px-3 py-1.5 rounded-lg bg-indigo-600/30 border border-indigo-400/40 text-cyan-300 text-xs font-bold hover:bg-indigo-600/50 transition">
+          Binance QR
+        </button>
+        <button onclick="scrollToRef()" class="w-9 h-9 rounded-lg bg-slate-900 border border-indigo-500/30 flex items-center justify-center text-slate-300 hover:text-white" title="Referral Dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative hero-glow pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-300 mb-5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>C9 UZAIR Institutional Capital &bull; $500 to $10,000 &bull; Instant Binance Pay Checkout</span>
+  <!-- Main Container (Mobile-First Like Video) -->
+  <main class="max-w-lg mx-auto px-4 pt-6 space-y-7">
+
+    <!-- Verified & Trusted Card -->
+    <section class="glass-box rounded-2xl p-4 text-center space-y-3">
+      <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-indigo-300">VERIFIED &amp; TRUSTED</div>
+      <div class="grid grid-cols-3 gap-2 text-[11px] text-slate-300">
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="w-8 h-8 rounded-full bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300">✓</div>
+          <span class="leading-tight">100% Verified Platform</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="w-8 h-8 rounded-full bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-purple-300">🔒</div>
+          <span class="leading-tight">Secure Binance Checkout</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="w-8 h-8 rounded-full bg-blue-500/15 border border-blue-400/40 flex items-center justify-center text-blue-300">👥</div>
+          <span class="leading-tight">Trusted by 10,000+ Traders</span>
+        </div>
       </div>
+    </section>
 
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-[1.15]">
-        Scale Your Quotex Trading From <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">$500 Up To $10,000</span>
+    <!-- Hero Title & Mode Switcher -->
+    <section class="text-center space-y-3">
+      <h1 class="text-3xl font-black tracking-tight text-white leading-tight">
+        Choose your <span class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">funding plan</span>
       </h1>
-
-      <p class="mt-4 text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-        Start a <strong class="text-slate-200">$500 Funded Account for just $50</strong> or scale up to <strong class="text-emerald-400">$10,000 Institutional Capital</strong> with automated risk guardrails, up to 85% profit split, and instant Binance Pay USDT checkout.
+      <p class="text-xs text-slate-400 max-w-xs mx-auto">
+        Select a funded account from <strong class="text-white">$500 to $10,000</strong> to start your prop trading journey.
       </p>
 
-      <!-- Quick Action CTA Strip -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <a href="#challenges" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-500/20">
-          Buy Funded Account Now
-        </a>
-        <a href="#calculator" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs uppercase tracking-wider transition">
-          Calculate Profit Split
-        </a>
+      <!-- Instant Accounts / Challenge Accounts Toggle -->
+      <div class="inline-flex p-1 rounded-xl bg-[#0d112b] border border-indigo-500/30 mt-2">
+        <button id="tab-instant" onclick="switchMode('instant')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-950 cyan-pill transition">
+          Instant Accounts
+        </button>
+        <button id="tab-challenge" onclick="switchMode('challenge')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+          Challenge Accounts
+        </button>
+      </div>
+    </section>
+
+    <!-- Funding Plans Stack ($500 - $10,000) -->
+    <section id="plans-list" class="space-y-4"></section>
+
+    <!-- Refer 5 Traders Banner & Referral Dashboard (Exact Video Flow) -->
+    <section id="referral-section" class="space-y-4 pt-2">
+      <div class="glass-box rounded-2xl p-5 border border-purple-500/40 text-center space-y-3 relative overflow-hidden">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-[11px] font-bold">
+          🎁 Partner Reward Program
+        </div>
+        <h2 class="text-xl font-extrabold text-white">
+          Refer 5 Traders, Get a <span class="text-cyan-400">FREE $5,000 Account</span>
+        </h2>
+        <p class="text-xs text-slate-300">
+          Share your personal link — earn a FREE $5,000 funded account when 5 referred traders purchase any plan.
+        </p>
       </div>
 
-      <!-- Live Metrics Strip -->
-      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
-        <div class="glass-card rounded-xl p-3.5 text-center">
-          <div class="font-mono-num text-lg sm:text-xl font-bold text-white">Up to 85%</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Trader Profit Split</div>
+      <!-- Referral Dashboard Box -->
+      <div class="glass-box rounded-2xl p-5 space-y-4">
+        <div class="flex items-center gap-2 text-sm font-extrabold text-white">
+          <span>👥</span>
+          <span>Your Referral Dashboard</span>
         </div>
-        <div class="glass-card rounded-xl p-3.5 text-center">
-          <div class="font-mono-num text-lg sm:text-xl font-bold text-emerald-400">$500 – $10,000</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Funded Tiers</div>
-        </div>
-        <div class="glass-card rounded-xl p-3.5 text-center">
-          <div class="font-mono-num text-lg sm:text-xl font-bold text-[#F3BA2F]">0 Fee USDT</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Binance Pay Direct</div>
-        </div>
-        <div class="glass-card rounded-xl p-3.5 text-center">
-          <div class="font-mono-num text-lg sm:text-xl font-bold text-amber-400">&lt; 25 Mins</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Account Activation</div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <p class="text-xs text-slate-400">Share your personal link — earn a FREE $5,000 account.</p>
 
-  <!-- Main Workspace -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
-
-    <!-- Step 1 & 2: Tier Configurator + Instant Binance Pay Checkout -->
-    <section id="challenges" class="scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Step 01 — Account Configuration ($500 – $10,000)</span>
-          <h2 class="text-2xl font-bold text-white mt-1">Select Your C9 UZAIR Funded Tier</h2>
-        </div>
-        <p class="text-xs text-slate-400">100% refundable evaluation fee with your first funded payout.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left 7 Cols: Tier Cards & Rules -->
-        <div class="lg:col-span-7 space-y-5">
-          <div id="tier-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-
-          <!-- Selected Account Rules Matrix -->
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
-              <div>
-                <h3 class="font-bold text-white text-base" id="spec-title">$500 Funded Challenge Rules</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Quotex OTC &amp; Live Market Execution &bull; Automated Risk Guard</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono-num text-xs font-bold" id="spec-badge">
-                80% Split
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 text-sm">
-              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
-                <div class="text-xs text-slate-400">Account Capital</div>
-                <div class="font-mono-num font-bold text-white text-base mt-1" id="spec-capital">$500</div>
-              </div>
-              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
-                <div class="text-xs text-slate-400">Profit Target (10%)</div>
-                <div class="font-mono-num font-bold text-emerald-400 text-base mt-1" id="spec-target">$50</div>
-              </div>
-              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
-                <div class="text-xs text-slate-400">Max Daily Loss (5%)</div>
-                <div class="font-mono-num font-bold text-rose-400 text-base mt-1" id="spec-daily">$25</div>
-              </div>
-              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
-                <div class="text-xs text-slate-400">Max Drawdown (10%)</div>
-                <div class="font-mono-num font-bold text-rose-400 text-base mt-1" id="spec-drawdown">$50</div>
-              </div>
-              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
-                <div class="text-xs text-slate-400">Min Trading Days</div>
-                <div class="font-mono-num font-bold text-white text-base mt-1">3 Days</div>
-              </div>
-              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
-                <div class="text-xs text-slate-400">Evaluation Fee</div>
-                <div class="font-mono-num font-bold text-amber-400 text-base mt-1" id="spec-fee">$50</div>
-              </div>
-            </div>
+          <div class="text-[11px] text-slate-400 mb-1.5">Your Unique Referral Link</div>
+          <div class="bg-[#080a1c] border border-indigo-500/30 rounded-xl px-3 py-2.5 font-mono-num text-xs text-cyan-300 truncate" id="ref-link-box">
+            https://c9uzair-funded.com/?ref=C9UZAIR88
           </div>
         </div>
 
-        <!-- Right 5 Cols: Instant Binance Pay Checkout + QR + Promo Engine -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 border-slate-700/80">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#F3BA2F]">Step 02 — Instant Binance Pay</span>
-            <span class="font-mono-num text-xs font-bold text-white bg-slate-800 px-2.5 py-1 rounded" id="checkout-tier-label">$500 Tier</span>
+        <button onclick="copyRefLink()" class="w-full py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-indigo-400/30 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+          <span>📋</span>
+          <span>Copy Link</span>
+        </button>
+
+        <div class="bg-[#080a1c] border border-indigo-500/25 rounded-xl p-3.5 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-300">Paid Referrals:</span>
+          <div class="flex items-center gap-2">
+            <span id="ref-count-display" class="font-mono-num text-lg font-black text-cyan-400">0 / 5</span>
+            <span class="text-xs text-slate-400">Completed</span>
           </div>
+        </div>
 
-          <!-- Promo Code Box -->
-          <div class="mb-4 flex items-center gap-2">
-            <input id="promo-input" type="text" placeholder="Promo Code (Try: C9PRO10)" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs font-mono-num text-white uppercase focus:outline-none" />
-            <button type="button" onclick="applyPromoCode()" class="shrink-0 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400 font-bold text-xs transition">
-              Apply
-            </button>
-          </div>
+        <button id="claim-free-btn" onclick="openClaimModal()" class="w-full py-3 rounded-xl neon-btn text-white font-extrabold text-xs tracking-wide transition">
+          Claim Your Free Account
+        </button>
 
-          <!-- Binance Pay Official Card -->
-          <div id="panel-binance" class="bg-slate-900/95 border border-[#F3BA2F]/50 rounded-xl p-4 mb-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#F3BA2F]"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#F3BA2F]">Binance Pay Direct</span>
-              </div>
-              <span class="text-[11px] bg-[#F3BA2F]/20 text-[#F3BA2F] px-2 py-0.5 rounded font-semibold">0 Fee USDT</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 bg-slate-950/90 p-3 rounded-lg border border-slate-800">
-              <div class="space-y-2 min-w-0">
-                <div>
-                  <div class="text-[11px] text-slate-400">Binance Nickname</div>
-                  <div class="font-bold text-white text-sm">User-7f018c34</div>
-                </div>
-                <div>
-                  <div class="text-[11px] text-slate-400">Binance Pay UID</div>
-                  <div class="flex items-center gap-2 mt-0.5">
-                    <span class="font-mono-num font-bold text-[#F3BA2F] text-sm" id="bn-id">1302302180</span>
-                    <button type="button" onclick="copyText('1302302180', 'Binance Pay UID')" class="text-[11px] px-2 py-0.5 rounded bg-[#F3BA2F] hover:bg-[#f5c547] text-slate-950 font-bold transition">Copy</button>
-                  </div>
-                </div>
-                <div>
-                  <div class="text-[11px] text-slate-400">Payable Amount</div>
-                  <div class="font-mono-num font-bold text-emerald-400 text-sm" id="bn-payable">$50 USDT</div>
-                </div>
-              </div>
-
-              <!-- Clickable Binance Pay QR Card -->
-              <button type="button" onclick="openQrModal()" title="Tap to enlarge Binance Pay QR" class="shrink-0 bg-white p-1.5 rounded-xl border-2 border-[#F3BA2F] text-center shadow-lg hover:scale-105 transition">
-                <img id="bn-qr-mini" alt="Binance Pay QR Code" class="w-24 h-24 rounded-lg block" />
-                <span class="block text-[9px] font-extrabold text-slate-900 mt-1">SCAN QR (TAP)</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Instant Order Submission Form -->
-          <form onsubmit="submitOrder(event)" class="space-y-3">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Your Quotex Account ID / Email</label>
-              <input id="inp-quotex-id" type="text" required placeholder="e.g. QTX-849201 or trader@email.com" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-white focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Number (For Instant Delivery)</label>
-              <input id="inp-whatsapp" type="tel" required placeholder="e.g. 03001234567" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-white focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Binance Pay Order ID / TxID</label>
-              <input id="inp-tid" type="text" required placeholder="Enter Binance Pay Order ID" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs font-mono-num text-white focus:outline-none" />
-            </div>
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-500/20">
-              Complete Payment &amp; Activate Account
-            </button>
-          </form>
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-200/90 leading-relaxed">
+          ⚠️ <strong>Requirement:</strong> The FREE $5,000 Account reward is unlocked ONLY when 5 referred traders successfully PURCHASE any funding account. Simply signing up does NOT qualify.
         </div>
       </div>
     </section>
 
-    <!-- Advanced Institutional Desk Systems -->
-    <section id="operations" class="scroll-mt-20">
-      <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Step 03 — Advanced Trading Desk Systems</span>
-        <h2 class="text-2xl font-bold text-white mt-1">C9 UZAIR Institutional Infrastructure</h2>
+    <!-- Submitted Orders List -->
+    <section class="glass-box rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-white">Recent Orders &amp; Activations</h3>
+        <span id="orders-count" class="text-[11px] font-mono-num text-cyan-400">0 Orders</span>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-white text-sm">1. Real-Time Risk Engine</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Automated equity guard monitors <strong class="text-slate-200">5% Max Daily Loss</strong> and <strong class="text-slate-200">10% Max Drawdown</strong> across OTC &amp; Live pairs.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <i data-lucide="zap" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-white text-sm">2. Instant USDT Payouts</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Request withdrawals anytime after hitting profit target—settled directly to <strong class="text-[#F3BA2F]">Binance Pay (USDT)</strong> with zero fees.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
-            <i data-lucide="trending-up" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-white text-sm">3. Scaling Plan to $10,000</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Consistent traders can scale from <strong class="text-emerald-400">$500 up to $10,000</strong> with an <strong class="text-slate-200">85% profit split</strong> and fee refund.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
-            <i data-lucide="cpu" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-white text-sm">4. All Strategies Permitted</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Trade 5-second, 15-second, 1-minute, and 5-minute expiries, news volatility, and weekend OTC markets without restrictions.
-          </p>
+      <div id="orders-feed" class="space-y-2 text-xs text-slate-400">
+        <div class="p-3 rounded-xl bg-[#080a1c] border border-slate-800 text-center">
+          No orders yet. Select any plan ($500 – $10,000) above to pay via Binance Pay.
         </div>
       </div>
     </section>
-
-    <!-- Interactive Payout & Drawdown Simulator ($500 - $10,000) -->
-    <section id="calculator" class="scroll-mt-20">
-      <div class="glass-card rounded-2xl p-6 sm:p-7">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Step 04 — Payout &amp; Risk Simulator</span>
-            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Simulate Your Funded Payout ($500 – $10,000)</h2>
-          </div>
-          <span class="text-xs font-mono-num text-slate-400">Rate: 1 USD = 278 PKR</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-2">
-                <span class="text-slate-300">Funded Account Size ($500 – $10,000)</span>
-                <span id="sim-cap-label" class="font-mono-num text-emerald-400 font-bold">$500</span>
-              </div>
-              <input id="sim-capital" type="range" min="500" max="10000" step="500" value="500" oninput="updateSimulator()" class="w-full accent-emerald-500 cursor-pointer" />
-              <div class="flex justify-between text-[10px] font-mono-num text-slate-500 mt-1">
-                <span>$500</span>
-                <span>$2,500</span>
-                <span>$5,000</span>
-                <span>$7,500</span>
-                <span>$10,000 MAX</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-2">
-                <span class="text-slate-300">Monthly Profit Gain (%)</span>
-                <span id="sim-gain-label" class="font-mono-num text-emerald-400 font-bold">25% ($125)</span>
-              </div>
-              <input id="sim-gain" type="range" min="5" max="100" step="5" value="25" oninput="updateSimulator()" class="w-full accent-emerald-500 cursor-pointer" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-xl p-5 space-y-3">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-400">Gross Trading Profit</span>
-              <span id="sim-gross" class="font-mono-num font-bold text-white">$125.00</span>
-            </div>
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-400">Max Daily Loss Allowance (5%)</span>
-              <span id="sim-daily-loss" class="font-mono-num font-bold text-rose-400">$25.00</span>
-            </div>
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-400">Trader Split (85% USDT)</span>
-              <span id="sim-payout-usd" class="font-mono-num font-bold text-emerald-400 text-base">$106.25</span>
-            </div>
-            <div class="flex justify-between text-xs pt-2 border-t border-slate-800">
-              <span class="text-slate-400">PKR Equivalent (278 Rate)</span>
-              <span id="sim-payout-pkr" class="font-mono-num font-bold text-amber-400 text-base">Rs 29,538</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2-Referral Free $1,000 Funded Account Hub -->
-    <section id="referral-hub" class="scroll-mt-20">
-      <div class="glass-card rounded-2xl p-6 sm:p-7 border border-emerald-500/40 bg-gradient-to-br from-emerald-950/25 via-slate-900/90 to-slate-950">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-xl">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
-              <i data-lucide="gift" class="w-3.5 h-3.5"></i>
-              <span>C9 UZAIR Partner Reward</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-              Invite 2 Traders &rarr; Unlock a <span class="text-emerald-400">$1,000 Funded Account</span> Free
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Create your Trader ID, share your personal invite link with 2 friends, and once both activate any tier ($500 – $10,000), your <strong class="text-white">$1,000 Quotex Funded Account</strong> unlocks automatically.
-            </p>
-          </div>
-
-          <div class="w-full lg:w-[430px] bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-400 font-medium">Paid Referrals Progress</span>
-              <span id="ref-progress-badge" class="font-mono-num font-bold text-emerald-400">0 / 2 Completed</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-2.5 flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-bold text-xs">1</div>
-                <div class="min-w-0">
-                  <div class="text-xs font-semibold text-slate-300 truncate">Invite Slot #1</div>
-                  <div class="text-[10px] text-slate-500">Waiting for signup</div>
-                </div>
-              </div>
-              <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-2.5 flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-bold text-xs">2</div>
-                <div class="min-w-0">
-                  <div class="text-xs font-semibold text-slate-300 truncate">Invite Slot #2</div>
-                  <div class="text-[10px] text-slate-500">Waiting for signup</div>
-                </div>
-              </div>
-            </div>
-
-            <div id="ref-link-locked">
-              <button onclick="openAuthModal()" class="w-full py-2.5 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="user-plus" class="w-4 h-4"></i>
-                <span>Create Trader ID to Unlock Your Invite Link</span>
-              </button>
-            </div>
-
-            <div id="ref-link-unlocked" class="hidden space-y-2">
-              <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg p-1.5">
-                <input id="personal-ref-url" type="text" readonly class="w-full bg-transparent text-[11px] font-mono-num text-emerald-300 px-2 focus:outline-none" />
-                <button onclick="copyReferralLink()" class="shrink-0 px-2.5 py-1.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition">
-                  Copy
-                </button>
-              </div>
-              <button onclick="shareWhatsApp()" class="w-full py-2 px-3 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#25D366] text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                <span>Share Invite Link on WhatsApp</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Orders & Verification Tracker -->
-    <section id="orders" class="scroll-mt-20">
-      <div class="glass-card rounded-2xl p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Step 05 — Order Desk</span>
-            <h2 class="text-xl font-bold text-white mt-0.5">Submitted Funding Orders &amp; Status</h2>
-          </div>
-          <span class="text-xs text-slate-400" id="order-count">0 Active Orders</span>
-        </div>
-        <div id="orders-list" class="space-y-2.5 text-xs text-slate-400">
-          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-            No orders submitted yet. Select a tier ($500 – $10,000) above and submit your Binance Pay Order ID to track activation here.
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 space-y-1">
-      <div class="font-bold text-slate-300">C9 UZAIR &bull; Institutional Quotex Funded Capital ($500 – $10,000)</div>
-      <div>Official Payment Gateway: Binance Pay UID (1302302180) &bull; Nickname: User-7f018c34</div>
-    </div>
-  </footer>
-
-  <!-- Binance Pay QR Modal -->
-  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-2xl max-w-sm w-full p-6 border border-[#F3BA2F]/60 text-center space-y-4">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-[#F3BA2F]">Binance Pay QR Code</span>
-        <button onclick="closeQrModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <div class="bg-white p-3 rounded-2xl border-2 border-[#F3BA2F] inline-block mx-auto">
-        <img id="bn-qr-large" alt="Binance Pay QR Code Large" class="w-52 h-52 rounded-xl block" />
-      </div>
-      <div class="space-y-1 text-xs">
-        <div class="font-bold text-white text-sm">User-7f018c34</div>
-        <div class="font-mono-num text-[#F3BA2F] font-bold">Binance Pay UID: 1302302180</div>
-        <div class="text-slate-400" id="qr-modal-amount">Payable: $50 USDT</div>
-      </div>
-      <button onclick="copyText('1302302180', 'Binance Pay UID')" class="w-full py-2.5 rounded-xl bg-[#F3BA2F] hover:bg-[#f5c547] text-slate-950 font-bold text-xs transition">
-        Copy Binance Pay UID
-      </button>
-    </div>
-  </div>
-
-  <!-- Sign In / Trader ID Modal -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slate-700 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-white text-base">Create C9 UZAIR Trader ID</h3>
-        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white text-lg">&times;</button>
-      </div>
-      <p class="text-xs text-slate-400">Enter your name and WhatsApp/Phone number to generate your personal Trader ID and referral link.</p>
-      <form onsubmit="saveTraderProfile(event)" class="space-y-3">
+  <!-- MODAL 1: BINANCE PAY + BROKER CHECKOUT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-box rounded-2xl max-w-md w-full p-5 border border-cyan-400/40 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Trader Full Name</label>
-          <input id="auth-name" type="text" required placeholder="e.g. Uzair Trader" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">C9 UZAIR INSTANT CHECKOUT</span>
+          <h3 id="modal-plan-title" class="text-base font-extrabold text-white">$500 Starter Account</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Broker Selection (Like Video) -->
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-2">1. Choose your broker</label>
+        <div class="grid grid-cols-2 gap-2" id="checkout-brokers"></div>
+      </div>
+
+      <!-- Binance Pay UID & QR Code -->
+      <div class="bg-[#080a1c] border border-[#F3BA2F]/50 rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-[#F3BA2F] uppercase">2. Pay via Binance Pay Only</span>
+          <span id="modal-fee-pill" class="font-mono-num text-xs font-black bg-[#F3BA2F] text-slate-950 px-2.5 py-0.5 rounded">$50 USDT</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <div class="space-y-1.5 text-xs">
+            <div>
+              <span class="text-slate-400 text-[10px] block">Binance Nickname</span>
+              <strong class="text-white font-mono-num">User-7f018c34</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 text-[10px] block">Binance Pay UID</span>
+              <div class="flex items-center gap-1.5">
+                <strong class="text-[#F3BA2F] font-mono-num text-sm">1302302180</strong>
+                <button type="button" onclick="copyUid()" class="px-2 py-0.5 rounded bg-[#F3BA2F] text-slate-950 font-extrabold text-[10px]">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-1.5 rounded-xl border-2 border-[#F3BA2F] text-center shrink-0">
+            <img id="modal-qr-img" alt="Binance Pay QR" class="w-24 h-24 rounded-lg block" />
+            <span class="block text-[9px] font-black text-slate-900 mt-0.5">SCAN BINANCE QR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email & Order ID Form -->
+      <form onsubmit="submitPurchase(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">3. Email (Gmail) to receive the account</label>
+          <input id="buy-email" type="email" required placeholder="you@gmail.com" class="w-full bg-[#080a1c] border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mobile / WhatsApp Number</label>
-          <input id="auth-phone" type="tel" required placeholder="e.g. 03001234567" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          <label class="block font-bold text-slate-300 mb-1">4. Binance Pay Order ID / TxID</label>
+          <input id="buy-txid" type="text" required placeholder="Enter Binance Pay Order ID" class="w-full bg-[#080a1c] border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 font-mono-num text-white focus:outline-none" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
-          Activate Trader ID
+        <button type="submit" class="w-full py-3 rounded-xl neon-btn text-white font-extrabold text-xs uppercase tracking-wider">
+          Confirm &amp; Activate Account
         </button>
       </form>
     </div>
   </div>
 
+  <!-- MODAL 2: CLAIM FREE $5,000 ACCOUNT MODAL (Exact Video Popup) -->
+  <div id="claim-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-box rounded-2xl max-w-md w-full p-5 border border-purple-400/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Claim Your Free Account</h3>
+        <button onclick="closeClaimModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <p class="text-xs text-slate-300">
+        You completed <strong id="claim-ref-status" class="text-cyan-400">0 / 5</strong> paid referrals. Pick your broker and tell us where to send the account.
+      </p>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-2">1. Choose your broker</label>
+        <div class="grid grid-cols-2 gap-2" id="claim-brokers"></div>
+      </div>
+
+      <form onsubmit="submitFreeClaim(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">2. Email (Gmail) to receive the account</label>
+          <input id="claim-email" type="email" required placeholder="you@gmail.com" class="w-full bg-[#080a1c] border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          <span class="text-[10px] text-slate-400 mt-1 block">Free account credentials are delivered to this address.</span>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl neon-btn text-white font-extrabold text-xs">
+          Confirm
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: REQUEST SUBMITTED CONFIRMATION (Exact Video Screen) -->
+  <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="glass-box rounded-2xl max-w-sm w-full p-6 border border-emerald-400/50 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">
+        ✓
+      </div>
+      <h3 class="text-lg font-extrabold text-white">Request Submitted</h3>
+      <p id="success-desc" class="text-xs text-slate-300 leading-relaxed">
+        Your verification is in progress. Your funded account will be delivered automatically within 2 to 5 minutes.
+      </p>
+      <p class="text-[11px] text-slate-400">
+        A verification email has been sent to your Gmail. Account details follow in a few minutes.
+      </p>
+      <button onclick="closeSuccessModal()" class="w-full py-2.5 rounded-xl cyan-pill text-slate-950 font-extrabold text-xs">
+        Done
+      </button>
+    </div>
+  </div>
+
   <script>
-    const PKR_RATE = 278;
     const BINANCE_UID = '1302302180';
-    const BINANCE_NICKNAME = 'User-7f018c34';
-    const TIERS = [
-      { id: 't500', capital: 500, fee: 50, split: '80%', tag: 'STARTER $500' },
-      { id: 't1000', capital: 1000, fee: 90, split: '80%', tag: 'POPULAR' },
-      { id: 't2500', capital: 2500, fee: 190, split: '85%', tag: 'PRO DESK' },
-      { id: 't5000', capital: 5000, fee: 350, split: '85%', tag: 'ELITE' },
-      { id: 't10000', capital: 10000, fee: 650, split: '85%', tag: 'INSTITUTIONAL' }
+    const BINANCE_NICK = 'User-7f018c34';
+
+    const PLANS = [
+      { badge: 'Entry', name: 'Starter Account', fund: 500, split: '85%', drawdown: '10%', instantFee: 50, challengeFee: 35, tag: '' },
+      { badge: 'Popular', name: 'Growth Account', fund: 1000, split: '85%', drawdown: '10%', instantFee: 90, challengeFee: 65, tag: 'Popular' },
+      { badge: 'Pro 2.5K', name: 'Pro 2.5K Account', fund: 2500, split: '85%', drawdown: '10%', instantFee: 190, challengeFee: 135, tag: '' },
+      { badge: 'Advanced', name: 'Advanced Account', fund: 5000, split: '85%', drawdown: '10%', instantFee: 350, challengeFee: 240, tag: 'Best Value' },
+      { badge: 'Max Tier', name: 'Pro 10K Account', fund: 10000, split: '90%', drawdown: '10%', instantFee: 650, challengeFee: 450, tag: 'VIP' }
     ];
 
-    let currentCurrency = 'USD';
-    let selectedTier = TIERS[0]; // Default $500 ($50 fee)
-    let discountPercent = 0;
+    const BROKERS = [
+      { id: 'quotex', name: 'Quotex', color: '#38bdf8', short: 'QX' },
+      { id: 'olymp', name: 'Olymp Trade', color: '#34d399', short: 'OT' },
+      { id: 'pocket', name: 'Pocket Option', color: '#60a5fa', short: 'PO' },
+      { id: 'iq', name: 'IQ Option', color: '#fb923c', short: 'IQ' },
+      { id: 'xm', name: 'XM Broker', color: '#f87171', short: 'XM' }
+    ];
 
-    function getNetFee() {
-      return Math.round(selectedTier.fee * (1 - discountPercent / 100));
-    }
-
-    function generateBinanceQrDataUrl(payloadText) {
-      return 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=' + encodeURIComponent(payloadText);
-    }
-
-    function updateQrImages() {
-      const netFee = getNetFee();
-      const qrPayload = `BINANCE PAY UID: ${BINANCE_UID} | NICKNAME: ${BINANCE_NICKNAME} | TIER: $${selectedTier.capital} | FEE: $${netFee} USDT`;
-      const url = generateBinanceQrDataUrl(qrPayload);
-      document.getElementById('bn-qr-mini').src = url;
-      document.getElementById('bn-qr-large').src = url;
-      document.getElementById('qr-modal-amount').textContent = `Payable: $${netFee} USDT ($${selectedTier.capital.toLocaleString()} Tier)`;
-    }
-
-    function formatMoney(usdAmount) {
-      if (currentCurrency === 'USD') {
-        return '$' + usdAmount.toLocaleString();
-      }
-      return 'Rs ' + Math.round(usdAmount * PKR_RATE).toLocaleString();
-    }
+    let currentMode = 'instant';
+    let selectedPlanIdx = 0;
+    let selectedBroker = 'Quotex';
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
+      const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2600);
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2400);
     }
 
-    function copyText(text, label) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(label + ' copied: ' + text);
-      }).catch(() => {
-        showToast('Copied: ' + text);
-      });
+    function copyUid() {
+      navigator.clipboard?.writeText(BINANCE_UID).catch(() => {});
+      showToast('Binance UID copied: ' + BINANCE_UID);
     }
 
-    function applyPromoCode() {
-      const code = document.getElementById('promo-input').value.trim().toUpperCase();
-      if (code === 'C9PRO10' || code === 'C9UZAIR') {
-        discountPercent = 10;
-        showToast('Promo code applied! 10% discount activated.');
-      } else if (!code) {
-        discountPercent = 0;
-        showToast('Enter a promo code (e.g. C9PRO10).');
+    function copyRefLink() {
+      const link = document.getElementById('ref-link-box').textContent.trim();
+      navigator.clipboard?.writeText(link).catch(() => {});
+      showToast('Referral link copied!');
+    }
+
+    function scrollToRef() {
+      document.getElementById('referral-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const tInst = document.getElementById('tab-instant');
+      const tChal = document.getElementById('tab-challenge');
+      if (mode === 'instant') {
+        tInst.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-950 cyan-pill transition';
+        tChal.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
       } else {
-        discountPercent = 0;
-        showToast('Invalid promo code. Try C9PRO10.');
+        tChal.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-950 cyan-pill transition';
+        tInst.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
       }
-      renderTiers();
+      renderPlans();
     }
 
-    function renderTiers() {
-      const grid = document.getElementById('tier-grid');
-      grid.innerHTML = TIERS.map(t => {
-        const active = t.id === selectedTier.id;
+    function renderPlans() {
+      const container = document.getElementById('plans-list');
+      container.innerHTML = PLANS.map((p, idx) => {
+        const fee = currentMode === 'instant' ? p.instantFee : p.challengeFee;
+        const activationText = currentMode === 'instant'
+          ? 'Instant Account Activation (No Evaluation Phase)'
+          : '1-Step Evaluation Challenge (10% Target)';
+
         return `
-          <button type="button" onclick="selectTier('${t.id}')" class="text-left rounded-2xl p-4 transition ${active ? 'glass-card-active' : 'glass-card hover:border-slate-600'}">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">${t.tag}</span>
-              <span class="text-xs font-mono-num text-emerald-400 font-bold">${t.split}</span>
+          <div class="glass-box rounded-2xl p-5 relative overflow-hidden border border-indigo-500/30">
+            ${p.tag ? `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-600/40 border border-purple-400/50 text-purple-200">${p.tag}</span>` : ''}
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-950 border border-indigo-500/30 text-[11px] font-semibold text-indigo-300 mb-2">
+              <span>⚡</span><span>${p.badge}</span>
             </div>
-            <div class="font-mono-num text-xl sm:text-2xl font-extrabold text-white">${formatMoney(t.capital)}</div>
-            <div class="text-xs text-slate-400 mt-1">Fee: <span class="font-mono-num font-bold text-amber-400">${formatMoney(t.fee)}</span></div>
+            <h3 class="text-lg font-extrabold text-white">${p.name}</h3>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="font-mono-num text-3xl font-black text-cyan-400">$${p.fund.toLocaleString()}</span>
+              <span class="text-xs text-slate-400">fund</span>
+            </div>
+
+            <ul class="mt-3.5 space-y-2 text-xs text-slate-300 border-b border-slate-800/80 pb-4">
+              <li class="flex items-center gap-2"><span class="text-cyan-400">📈</span><span>${p.split} Profit Split</span></li>
+              <li class="flex items-center gap-2"><span class="text-purple-400">⚡</span><span>${activationText}</span></li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">🛡️</span><span>${p.drawdown} Maximum Drawdown Limit</span></li>
+            </ul>
+
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] text-slate-400">One-time price</div>
+                <div class="font-mono-num text-2xl font-black text-white">$${fee}</div>
+              </div>
+              <button onclick="openCheckoutModal(${idx})" class="px-5 py-2.5 rounded-xl neon-btn text-white font-extrabold text-xs flex items-center gap-1.5 transition">
+                <span>Select</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBrokerGrid(targetId) {
+      const el = document.getElementById(targetId);
+      el.innerHTML = BROKERS.map(b => {
+        const active = b.name === selectedBroker;
+        return `
+          <button type="button" onclick="pickBroker('${b.name}')" class="broker-card ${active ? 'active' : ''} rounded-xl p-2.5 flex items-center gap-2.5 text-left">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-black text-[11px] text-slate-950 shrink-0" style="background:${b.color}">${b.short}</span>
+            <span class="text-xs font-bold text-white truncate">${b.name}</span>
           </button>
         `;
       }).join('');
-
-      const netFee = getNetFee();
-      document.getElementById('spec-title').textContent = `${formatMoney(selectedTier.capital)} Funded Challenge Rules`;
-      document.getElementById('spec-badge').textContent = `${selectedTier.split} Split`;
-      document.getElementById('spec-capital').textContent = formatMoney(selectedTier.capital);
-      document.getElementById('spec-target').textContent = formatMoney(selectedTier.capital * 0.10);
-      document.getElementById('spec-daily').textContent = formatMoney(selectedTier.capital * 0.05);
-      document.getElementById('spec-drawdown').textContent = formatMoney(selectedTier.capital * 0.10);
-      document.getElementById('spec-fee').textContent = formatMoney(netFee);
-      document.getElementById('checkout-tier-label').textContent = `$${selectedTier.capital.toLocaleString()} Tier`;
-      document.getElementById('bn-payable').textContent = discountPercent > 0
-        ? `$${netFee} USDT (10% OFF)`
-        : `$${netFee} USDT`;
-      updateQrImages();
     }
 
-    function selectTier(id) {
-      selectedTier = TIERS.find(t => t.id === id) || TIERS[0];
-      renderTiers();
+    function pickBroker(name) {
+      selectedBroker = name;
+      renderBrokerGrid('checkout-brokers');
+      renderBrokerGrid('claim-brokers');
     }
 
-    function setCurrency(curr) {
-      currentCurrency = curr;
-      const btnUsd = document.getElementById('btn-usd');
-      const btnPkr = document.getElementById('btn-pkr');
-      if (curr === 'USD') {
-        btnUsd.className = 'px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition';
-        btnPkr.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
-      } else {
-        btnPkr.className = 'px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition';
-        btnUsd.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
-      }
-      renderTiers();
+    function openCheckoutModal(idx) {
+      selectedPlanIdx = idx;
+      const p = PLANS[idx];
+      const fee = currentMode === 'instant' ? p.instantFee : p.challengeFee;
+      document.getElementById('modal-plan-title').textContent = `$${p.fund.toLocaleString()} ${p.name}`;
+      document.getElementById('modal-fee-pill').textContent = `$${fee} USDT`;
+      const qrData = `C9 UZAIR | BINANCE PAY UID: ${BINANCE_UID} | ${BINANCE_NICK} | PLAN: $${p.fund} | FEE: $${fee} USDT`;
+      document.getElementById('modal-qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=' + encodeURIComponent(qrData);
+      renderBrokerGrid('checkout-brokers');
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      document.getElementById('checkout-modal').classList.add('flex');
     }
 
-    function openQrModal() {
-      updateQrImages();
-      document.getElementById('qr-modal').classList.remove('hidden');
-      document.getElementById('qr-modal').classList.add('flex');
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-modal').classList.remove('flex');
     }
 
-    function closeQrModal() {
-      document.getElementById('qr-modal').classList.add('hidden');
-      document.getElementById('qr-modal').classList.remove('flex');
+    function openClaimModal() {
+      renderBrokerGrid('claim-brokers');
+      document.getElementById('claim-modal').classList.remove('hidden');
+      document.getElementById('claim-modal').classList.add('flex');
     }
 
-    function updateSimulator() {
-      const cap = Number(document.getElementById('sim-capital').value);
-      const gainPct = Number(document.getElementById('sim-gain').value);
-      const gross = cap * (gainPct / 100);
-      const dailyLoss = cap * 0.05;
-      const payoutUsd = gross * 0.85;
-      const payoutPkr = Math.round(payoutUsd * PKR_RATE);
-
-      document.getElementById('sim-cap-label').textContent = '$' + cap.toLocaleString();
-      document.getElementById('sim-gain-label').textContent = `${gainPct}% ($${gross.toLocaleString()})`;
-      document.getElementById('sim-gross').textContent = '$' + gross.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('sim-daily-loss').textContent = '$' + dailyLoss.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('sim-payout-usd').textContent = '$' + payoutUsd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('sim-payout-pkr').textContent = 'Rs ' + payoutPkr.toLocaleString();
+    function closeClaimModal() {
+      document.getElementById('claim-modal').classList.add('hidden');
+      document.getElementById('claim-modal').classList.remove('flex');
     }
 
-    function openAuthModal() {
-      document.getElementById('auth-modal').classList.remove('hidden');
-      document.getElementById('auth-modal').classList.add('flex');
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.add('hidden');
+      document.getElementById('success-modal').classList.remove('flex');
     }
 
-    function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
-      document.getElementById('auth-modal').classList.remove('flex');
-    }
-
-    function saveTraderProfile(e) {
+    function submitPurchase(e) {
       e.preventDefault();
-      const name = document.getElementById('auth-name').value.trim();
-      const phone = document.getElementById('auth-phone').value.trim();
-      const traderId = 'C9-' + Math.floor(100000 + Math.random() * 900000);
-      const profile = { name, phone, traderId };
-      localStorage.setItem('c9_uzair_profile', JSON.stringify(profile));
-      applyTraderProfile(profile);
-      closeAuthModal();
-      showToast('Trader ID Activated: ' + traderId);
-    }
+      const p = PLANS[selectedPlanIdx];
+      const fee = currentMode === 'instant' ? p.instantFee : p.challengeFee;
+      const email = document.getElementById('buy-email').value.trim();
+      const txid = document.getElementById('buy-txid').value.trim();
 
-    function applyTraderProfile(profile) {
-      if (!profile) return;
-      document.getElementById('nav-auth-label').textContent = profile.traderId;
-      document.getElementById('ref-link-locked').classList.add('hidden');
-      document.getElementById('ref-link-unlocked').classList.remove('hidden');
-      const baseUrl = window.location.origin + window.location.pathname;
-      document.getElementById('personal-ref-url').value = `${baseUrl}?ref=${profile.traderId}`;
-    }
-
-    function copyReferralLink() {
-      const val = document.getElementById('personal-ref-url').value;
-      copyText(val, 'Referral Link');
-    }
-
-    function shareWhatsApp() {
-      const link = document.getElementById('personal-ref-url').value;
-      const msg = encodeURIComponent(`Join C9 UZAIR Quotex Funded Desk ($500 to $10,000 Capital) using my invite link: ${link}`);
-      window.open(`https://wa.me/?text=${msg}`, '_blank');
-    }
-
-    function submitOrder(e) {
-      e.preventDefault();
-      const qid = document.getElementById('inp-quotex-id').value.trim();
-      const wa = document.getElementById('inp-whatsapp').value.trim();
-      const tid = document.getElementById('inp-tid').value.trim();
-      const netFee = getNetFee();
-
-      const orders = JSON.parse(localStorage.getItem('c9_uzair_orders') || '[]');
+      const orders = JSON.parse(localStorage.getItem('c9_uzair_v2_orders') || '[]');
       orders.unshift({
-        id: 'C9O-' + Math.floor(10000 + Math.random() * 90000),
-        tier: `$${selectedTier.capital.toLocaleString()} Funded Account`,
-        fee: `$${netFee} USDT (Binance Pay)`,
-        qid,
-        wa,
-        tid,
-        status: 'Verifying Binance Payment (< 25 Mins)',
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        id: 'C9-' + Math.floor(10000 + Math.random() * 90000),
+        plan: `$${p.fund.toLocaleString()} (${selectedBroker})`,
+        fee: `$${fee} USDT`,
+        email,
+        txid
       });
-      localStorage.setItem('c9_uzair_orders', JSON.stringify(orders));
+      localStorage.setItem('c9_uzair_v2_orders', JSON.stringify(orders));
       renderOrders();
       e.target.reset();
-      showToast('Order submitted! Binance Pay verification in progress.');
+      closeCheckoutModal();
+
+      document.getElementById('success-desc').textContent =
+        `Your verification is in progress. Your $${p.fund.toLocaleString()} ${selectedBroker} funded account will be delivered automatically within 2 to 5 minutes to ${email}.`;
+      document.getElementById('success-modal').classList.remove('hidden');
+      document.getElementById('success-modal').classList.add('flex');
+    }
+
+    function submitFreeClaim(e) {
+      e.preventDefault();
+      const email = document.getElementById('claim-email').value.trim();
+      closeClaimModal();
+      document.getElementById('success-desc').textContent =
+        `Your verification is in progress. Your FREE $5,000 ${selectedBroker} account will be delivered automatically within 2 to 5 minutes to ${email}.`;
+      document.getElementById('success-modal').classList.remove('hidden');
+      document.getElementById('success-modal').classList.add('flex');
     }
 
     function renderOrders() {
-      const orders = JSON.parse(localStorage.getItem('c9_uzair_orders') || '[]');
-      document.getElementById('order-count').textContent = `${orders.length} Active Order${orders.length === 1 ? '' : 's'}`;
-      const list = document.getElementById('orders-list');
+      const orders = JSON.parse(localStorage.getItem('c9_uzair_v2_orders') || '[]');
+      document.getElementById('orders-count').textContent = `${orders.length} Orders`;
+      const feed = document.getElementById('orders-feed');
       if (!orders.length) return;
-
-      list.innerHTML = orders.map(o => `
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      feed.innerHTML = orders.map(o => `
+        <div class="p-3 rounded-xl bg-[#080a1c] border border-indigo-500/25 flex items-center justify-between gap-2">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="font-mono-num font-bold text-white">${o.id}</span>
-              <span class="text-emerald-400 font-bold">&bull; ${o.tier}</span>
-            </div>
-            <div class="text-[11px] text-slate-400 mt-1">
-              Quotex ID: <strong class="text-slate-200">${o.qid}</strong> &bull; Order ID: <span class="font-mono-num text-slate-200">${o.tid}</span> &bull; Paid: ${o.fee}
-            </div>
+            <div class="font-bold text-white">${o.plan} <span class="text-cyan-400 font-mono-num">(${o.fee})</span></div>
+            <div class="text-[11px] text-slate-400">${o.email} &bull; TxID: <span class="font-mono-num text-amber-300">${o.txid}</span></div>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold text-[11px] shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-            ${o.status}
-          </span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold shrink-0">Verifying</span>
         </div>
       `).join('');
     }
 
-    // Initialize App
-    renderTiers();
-    updateSimulator();
+    renderPlans();
     renderOrders();
-    const savedProfile = JSON.parse(localStorage.getItem('c9_uzair_profile') || 'null');
-    if (savedProfile) applyTraderProfile(savedProfile);
-    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
