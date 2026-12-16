@@ -207,34 +207,83 @@
           <span>Copy Link</span>
         </button>
 
-        <!-- Paid Referrals Counter (Double-tap to toggle 0 / 5 or 5 / 5 like video) -->
+        <!-- Starts at 0 / 5 by default (Double-tap to toggle 0 / 5 or 5 / 5 for testing) -->
         <div ondblclick="toggleReferralCount()" title="Double-tap to toggle 0/5 or 5/5" class="bg-[#070919] border border-indigo-500/25 rounded-xl p-3.5 flex items-center justify-between cursor-pointer select-none">
           <span class="text-xs font-semibold text-slate-300">Paid Referrals:</span>
           <div class="flex items-center gap-2">
-            <span id="ref-counter-val" class="font-mono-num text-lg font-black text-cyan-400">5 / 5</span>
+            <span id="ref-counter-val" class="font-mono-num text-lg font-black text-cyan-400">0 / 5</span>
             <span class="text-xs text-slate-400">Completed</span>
           </div>
         </div>
-        <div class="text-[10px] text-slate-500 -mt-2">Tip: double-tap the count to toggle 0 / 5 or 5 / 5</div>
+        <div class="text-[10px] text-slate-500 -mt-2">Starts at 0 / 5 • Double-tap count to toggle 0/5 or 5/5</div>
 
         <button onclick="openClaimAccountModal()" class="w-full py-3 rounded-xl purple-cta text-white font-extrabold text-xs tracking-wide transition">
           Claim Your Free Account
         </button>
 
         <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-200/90 leading-relaxed">
-          ⚠️ <strong>Requirement:</strong> The FREE $5,000 Account reward is unlocked ONLY when 5 referred traders successfully PURCHASE any funding account. Simply signing up / joining does NOT qualify.
+          ⚠️ <strong>Requirement:</strong> The FREE $5,000 Account reward is unlocked ONLY when 5 referred traders verify their Email/Number and PURCHASE any funding account. Simply signing up / joining does NOT qualify.
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Support Chat Button (Bottom Right Like Video) -->
+  <!-- Floating Support Chat Button -->
   <button onclick="openCheckoutModal(0)" title="C9 UZAIR Desk & Binance QR" class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-xl shadow-blue-600/40 flex items-center justify-center hover:scale-105 transition">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
   </button>
+
+  <!-- MODAL 0: INVITE LINK VERIFICATION MODAL (Email OR Phone/Number) -->
+  <div id="verify-invite-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="panel-card rounded-2xl max-w-sm w-full p-5 border border-cyan-400/50 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">INVITE VERIFICATION REQUIRED</span>
+          <h3 class="text-base font-black text-white">Verify Email or Number</h3>
+        </div>
+        <button onclick="closeVerifyModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        You opened referral invite <strong id="invite-ref-code" class="text-cyan-400 font-mono-num">C9UZAIR88</strong>. Enter your <strong>Email</strong> or <strong>Mobile/WhatsApp Number</strong> and verify code to continue.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button type="button" id="tab-v-email" onclick="setVerifyMethod('email')" class="py-2 rounded-xl cyan-tab-active font-extrabold transition">
+          Email Verify
+        </button>
+        <button type="button" id="tab-v-phone" onclick="setVerifyMethod('phone')" class="py-2 rounded-xl bg-[#070919] border border-slate-700 text-slate-300 font-bold transition">
+          Number Verify
+        </button>
+      </div>
+
+      <form onsubmit="submitInviteVerification(event)" class="space-y-3 text-xs">
+        <div id="v-email-wrap">
+          <label class="block font-bold text-slate-200 mb-1">Your Email Address</label>
+          <input id="v-email-input" type="email" required placeholder="trader@gmail.com" class="w-full bg-[#070919] border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+        </div>
+
+        <div id="v-phone-wrap" class="hidden">
+          <label class="block font-bold text-slate-200 mb-1">Your Mobile / WhatsApp Number</label>
+          <input id="v-phone-input" type="tel" placeholder="+92 300 1234567" class="w-full bg-[#070919] border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="v-otp-input" type="text" required maxlength="6" placeholder="Verification Code (e.g. 482910)" class="w-full bg-[#070919] border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 font-mono-num text-white focus:outline-none" />
+          <button type="button" onclick="sendDemoOtp()" class="shrink-0 px-3 py-2.5 rounded-xl bg-indigo-600/30 border border-indigo-400/40 text-cyan-300 font-bold text-[11px] hover:bg-indigo-600/50 transition">
+            Get Code
+          </button>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl purple-cta text-white font-extrabold text-xs">
+          Verify &amp; Continue
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL 1: PLAN CHECKOUT WITH BROKER + BINANCE PAY UID + QR CODE -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
@@ -297,7 +346,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: CLAIM YOUR FREE ACCOUNT MODAL (Exact Video Popup) -->
+  <!-- MODAL 2: CLAIM YOUR FREE ACCOUNT MODAL -->
   <div id="claim-account-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="panel-card rounded-2xl max-w-md w-full p-5 border border-indigo-400/35 space-y-4 my-auto">
       <div class="flex items-center justify-between">
@@ -306,7 +355,7 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        You completed <strong id="claim-modal-count" class="text-cyan-400 font-mono-num">5 / 5</strong> paid referrals. Pick your broker and tell us where to send the account.
+        You completed <strong id="claim-modal-count" class="text-cyan-400 font-mono-num">0 / 5</strong> paid referrals. Pick your broker and tell us where to send the account.
       </p>
 
       <div>
@@ -328,7 +377,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: REQUEST SUBMITTED MODAL (Exact Video Screen) -->
+  <!-- MODAL 3: REQUEST SUBMITTED MODAL -->
   <div id="submitted-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
     <div class="panel-card rounded-2xl max-w-sm w-full p-6 border border-emerald-400/40 text-center space-y-4">
       <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">
@@ -370,7 +419,9 @@
     let planMode = 'instant';
     let activePlanIndex = 0;
     let selectedBrokerName = 'Quotex';
-    let completedReferrals = 5;
+    let completedReferrals = 0; // Starts at 0 / 5
+    let generatedOtp = '482910';
+    let verifyMethod = 'email';
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -381,7 +432,12 @@
       window._toastTimer = setTimeout(() => {
         el.classList.add('hidden');
         el.classList.remove('flex');
-      }, 2200);
+      }, 2400);
+    }
+
+    function updateReferralCounterUI() {
+      document.getElementById('ref-counter-val').textContent = `${completedReferrals} / 5`;
+      document.getElementById('claim-modal-count').textContent = `${completedReferrals} / 5`;
     }
 
     function copyUidOnly() {
@@ -401,9 +457,67 @@
 
     function toggleReferralCount() {
       completedReferrals = completedReferrals === 5 ? 0 : 5;
-      document.getElementById('ref-counter-val').textContent = `${completedReferrals} / 5`;
-      document.getElementById('claim-modal-count').textContent = `${completedReferrals} / 5`;
+      updateReferralCounterUI();
       showToast(`Paid referrals set to ${completedReferrals} / 5`);
+    }
+
+    function setVerifyMethod(method) {
+      verifyMethod = method;
+      const bEmail = document.getElementById('tab-v-email');
+      const bPhone = document.getElementById('tab-v-phone');
+      const wEmail = document.getElementById('v-email-wrap');
+      const wPhone = document.getElementById('v-phone-wrap');
+      const iEmail = document.getElementById('v-email-input');
+      const iPhone = document.getElementById('v-phone-input');
+
+      if (method === 'email') {
+        bEmail.className = 'py-2 rounded-xl cyan-tab-active font-extrabold transition';
+        bPhone.className = 'py-2 rounded-xl bg-[#070919] border border-slate-700 text-slate-300 font-bold transition';
+        wEmail.classList.remove('hidden');
+        wPhone.classList.add('hidden');
+        iEmail.required = true;
+        iPhone.required = false;
+      } else {
+        bPhone.className = 'py-2 rounded-xl cyan-tab-active font-extrabold transition';
+        bEmail.className = 'py-2 rounded-xl bg-[#070919] border border-slate-700 text-slate-300 font-bold transition';
+        wPhone.classList.remove('hidden');
+        wEmail.classList.add('hidden');
+        iPhone.required = true;
+        iEmail.required = false;
+      }
+    }
+
+    function openVerifyModal(refCode) {
+      document.getElementById('invite-ref-code').textContent = refCode;
+      document.getElementById('verify-invite-modal').classList.remove('hidden');
+      document.getElementById('verify-invite-modal').classList.add('flex');
+    }
+
+    function closeVerifyModal() {
+      document.getElementById('verify-invite-modal').classList.add('hidden');
+      document.getElementById('verify-invite-modal').classList.remove('flex');
+    }
+
+    function sendDemoOtp() {
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('v-otp-input').value = generatedOtp;
+      showToast('Verification code sent: ' + generatedOtp);
+    }
+
+    function submitInviteVerification(e) {
+      e.preventDefault();
+      const contact = verifyMethod === 'email'
+        ? document.getElementById('v-email-input').value.trim()
+        : document.getElementById('v-phone-input').value.trim();
+      const otp = document.getElementById('v-otp-input').value.trim();
+
+      if (!contact || otp.length < 4) {
+        showToast('Enter valid Email/Number and verification code.');
+        return;
+      }
+      localStorage.setItem('c9_uzair_verified_invitee', JSON.stringify({ method: verifyMethod, contact, verifiedAt: Date.now() }));
+      closeVerifyModal();
+      showToast('Verified via ' + (verifyMethod === 'email' ? 'Email' : 'Number') + ': ' + contact);
     }
 
     function setPlanMode(mode) {
@@ -510,7 +624,11 @@
     }
 
     function openClaimAccountModal() {
-      document.getElementById('claim-modal-count').textContent = `${completedReferrals} / 5`;
+      if (completedReferrals < 5) {
+        showToast(`Complete 5 paid referrals first (${completedReferrals} / 5 completed).`);
+        return;
+      }
+      updateReferralCounterUI();
       renderBrokersInto('claim-broker-grid');
       document.getElementById('claim-account-modal').classList.remove('hidden');
       document.getElementById('claim-account-modal').classList.add('flex');
@@ -557,6 +675,14 @@
       }, 650);
     }
 
+    // Check if opened via referral link (?ref=...) and require Email/Number verification
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get('ref');
+    if (refParam) {
+      openVerifyModal(refParam);
+    }
+
+    updateReferralCounterUI();
     renderFundingCards();
   </script>
 </body>
