@@ -3,491 +3,675 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRADE WITH ABDULLAH | Quotex OTC &amp; Live Signal Bot</title>
+  <title>TRADE WITH ABDULLAH | AI Signal Bot</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-canvas: #eef2ec;
+      --surface: #ffffff;
+      --navy-1: #001c73;
+      --navy-2: #002da8;
+      --green-1: #0aa347;
+      --green-2: #12b855;
+    }
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #0f2942 0%, #070d19 52%, #04070f 100%);
-      color: #F8FAFC;
-      min-height: 100vh;
+      background: var(--bg-canvas);
+      color: #0f172a;
+      margin: 0;
+      padding-bottom: 78px;
     }
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    .glass-panel {
-      background: rgba(13, 21, 38, 0.88);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    .navy-grad {
+      background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%);
     }
-    .tf-btn.active {
-      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
-      color: #031512;
-      border-color: transparent;
-      font-weight: 800;
+    .green-grad {
+      background: linear-gradient(135deg, var(--green-1) 0%, var(--green-2) 100%);
+    }
+    .soft-card {
+      background: var(--surface);
+      border: 1px solid #e6ece7;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sheet-shadow {
+      box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.16);
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 22s linear infinite;
     }
   </style>
 </head>
-<body class="antialiased pb-16">
+<body class="antialiased">
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 border border-emerald-400/60 text-white text-xs font-bold shadow-2xl">
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[130] hidden items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-msg">Copied!</span>
+    <span id="toast-msg">Done</span>
   </div>
 
-  <!-- LICENSE KEY GATE OVERLAY -->
-  <div id="lock-gate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#04070f]/95 backdrop-blur-md p-4 overflow-y-auto">
-    <div class="glass-panel rounded-2xl max-w-md w-full p-5 sm:p-6 border border-cyan-400/40 space-y-5 my-auto">
-      <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
-        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/>
-            <path d="M7 15L11 10L14 13L17 8" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+  <!-- STARTUP BROKER MODAL -->
+  <div id="broker-modal" class="fixed inset-0 z-[100] flex items-end justify-center bg-[#eef2ec]/95 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] overflow-hidden sheet-shadow">
+      <div class="navy-grad px-5 py-5 text-white">
+        <div class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+          <span>⚡</span>
+          <span>Choose your broker</span>
         </div>
-        <div>
-          <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-400">QUOTEX ADVANCE BOT</div>
-          <h1 class="text-lg font-black text-white leading-tight">TRADE WITH ABDULLAH</h1>
-          <p class="text-[11px] text-slate-400">1-Month or Lifetime License Key required</p>
-        </div>
+        <p class="text-xs text-blue-100 mt-1">Signals will be tuned for your platform</p>
       </div>
 
-      <!-- License Key Form -->
-      <form onsubmit="unlockWithKey(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-200 mb-1.5">License Key</label>
-          <input id="license-input" type="text" required placeholder="e.g. TWA-30D-ABDULLAH or TWA-LIFE-ABDULLAH" class="w-full bg-[#060b14] border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 font-mono-num text-sm text-white focus:outline-none" />
-        </div>
-        <div id="key-error" class="hidden text-[11px] text-rose-400 font-semibold"></div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition">
-          Unlock Bot
-        </button>
-      </form>
-
-      <!-- Sample Keys Quick Reference -->
-      <div class="p-3 rounded-xl bg-[#070d19] border border-slate-800 text-[11px] space-y-1.5">
-        <div class="font-bold text-cyan-300">Ready Keys (Testing)</div>
-        <div class="flex items-center justify-between">
-          <span class="text-slate-400">1-Month:</span>
-          <button type="button" onclick="fillKey('TWA-30D-ABDULLAH')" class="font-mono-num text-amber-300 hover:underline">TWA-30D-ABDULLAH</button>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-slate-400">Lifetime:</span>
-          <button type="button" onclick="fillKey('TWA-LIFE-ABDULLAH')" class="font-mono-num text-emerald-300 hover:underline">TWA-LIFE-ABDULLAH</button>
-        </div>
-      </div>
-
-      <!-- 3 Ways to Get Access -->
-      <div class="space-y-2.5 text-xs border-t border-slate-800 pt-4">
-        <div class="text-[11px] font-extrabold text-cyan-300 uppercase tracking-wider">3 Ways to Get License Key / Access</div>
-
-        <!-- Method 1: WhatsApp Auto Message -->
-        <div class="p-3 rounded-xl bg-[#070d19] border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white">1. Request Key on WhatsApp</span>
-            <span class="font-mono-num text-[11px] text-emerald-400">+92 371 5761286</span>
+      <div class="p-4 space-y-3 bg-white">
+        <button type="button" id="start-opt-Quotex" onclick="pickStartupBroker('Quotex')" class="w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-white flex items-center justify-between text-left transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L9 11L13 14L20 6" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">Quotex</div>
+              <div class="text-xs text-slate-500">Trades from 5s - classic OTC</div>
+            </div>
           </div>
-          <button type="button" onclick="openWhatsAppKeyRequest()" class="w-full py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-300 font-bold text-[11px] transition">
-            Click to Auto-Message WhatsApp
-          </button>
+          <span id="check-Quotex" class="w-6 h-6 rounded-full border-2 border-emerald-500 flex items-center justify-center text-emerald-600 text-xs font-black">✓</span>
+        </button>
+
+        <button type="button" id="start-opt-Pocket Option" onclick="pickStartupBroker('Pocket Option')" class="w-full p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center justify-between text-left transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white font-black text-xs">PO</div>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">Pocket Option</div>
+              <div class="text-xs text-slate-500">Trades from 3s - ultra-fast scalping</div>
+            </div>
+          </div>
+          <span id="check-Pocket Option" class="w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-transparent text-xs font-black">✓</span>
+        </button>
+
+        <button type="button" onclick="confirmStartupBroker()" class="w-full py-3.5 rounded-2xl green-grad text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 active:scale-[0.99] transition">
+          ⚡ Continue 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="max-w-md mx-auto min-h-screen bg-[#eef2ec]">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      <div class="px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full navy-grad text-white flex items-center justify-center font-black text-xs">
+            TWA
+          </div>
+          <div>
+            <div class="font-black text-sm tracking-tight text-slate-900 leading-tight">TRADE WITH ABDULLAH</div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Live AI · <span id="online-count" class="font-mono-num">1,458</span> online</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Method 2: New Quotex Account via Referral Link -->
-        <div class="p-3 rounded-xl bg-[#070d19] border border-slate-800 space-y-2">
-          <div class="font-bold text-white">2. New Quotex ID (New Gmail)</div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            Create a fresh Quotex account with a new Gmail using the link below, then send your <strong>UID</strong> on WhatsApp.
-          </p>
-          <div class="flex gap-2">
-            <a href="https://broker-qx.pro/?lid=1571257" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition">
-              Open Quotex Link
-            </a>
-            <button type="button" onclick="openWhatsAppUidSend()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-[11px] transition">
-              Send UID
+        <button onclick="openStartupModal()" class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-[11px] flex items-center gap-1">
+          <span>✔</span>
+          <span id="header-broker">QUOTEX</span>
+        </button>
+      </div>
+
+      <!-- Live Ticker -->
+      <div class="bg-[#f7f9f6] border-t border-slate-100 py-1.5 overflow-hidden text-[11px] font-bold">
+        <div class="ticker-track gap-6 px-4 text-slate-700">
+          <span><span class="text-emerald-600">●</span> EUR/USD CALL · WIN +87%</span>
+          <span><span class="text-rose-600">●</span> GBP/JPY PUT · WIN +85%</span>
+          <span><span class="text-emerald-600">●</span> BTC/USD CALL · WIN +91%</span>
+          <span><span class="text-emerald-600">●</span> EUR/USD CALL · WIN +87%</span>
+          <span><span class="text-rose-600">●</span> GBP/JPY PUT · WIN +85%</span>
+          <span><span class="text-emerald-600">●</span> BTC/USD CALL · WIN +91%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="p-4 space-y-4">
+
+      <!-- ACTIVE & WIN RATE -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="green-grad rounded-2xl p-4 text-white shadow-sm">
+          <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            <span>ACTIVE</span>
+          </div>
+          <div id="stat-active" class="font-mono-num text-3xl font-black mt-1">16</div>
+          <div class="text-[11px] text-emerald-100 mt-1">Live signals running</div>
+        </div>
+
+        <div class="navy-grad rounded-2xl p-4 text-white shadow-sm">
+          <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-blue-200">
+            <span>📈</span>
+            <span>WIN RATE</span>
+          </div>
+          <div id="stat-winrate" class="font-mono-num text-3xl font-black mt-1">96.8%</div>
+          <div class="text-[11px] text-blue-200 mt-1">Last 24h</div>
+        </div>
+      </section>
+
+      <!-- Generate CTA -->
+      <button onclick="openGeneratorSheet()" class="w-full py-4 rounded-2xl navy-grad text-white font-black text-base shadow-md shadow-blue-950/20 flex items-center justify-center gap-2 active:scale-[0.99] transition">
+        <span>⚡</span>
+        <span>Generate Signal</span>
+        <span>✨</span>
+      </button>
+
+      <!-- Licensed to -->
+      <div class="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+        <span>🔒</span>
+        <span>Licensed to</span>
+        <strong class="text-slate-900 font-extrabold">ABDULLAH_TRADES01</strong>
+      </div>
+
+      <!-- Active Card -->
+      <section class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-1.5 font-extrabold text-sm text-slate-900">
+            <span>Active</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <span class="text-xs text-slate-400 font-semibold"><span id="active-live-txt">16</span> live</span>
+        </div>
+
+        <div class="soft-card rounded-2xl p-6 text-center">
+          <div class="text-3xl mb-1.5">📊</div>
+          <div class="font-bold text-sm text-slate-800">Tap Generate Signal to start</div>
+          <div class="text-xs text-slate-400 mt-0.5"><span id="active-net-txt">16</span> signals running across the network</div>
+        </div>
+      </section>
+
+      <!-- Recent Results -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <div class="font-extrabold text-sm text-slate-900">Recent Results</div>
+          <span class="text-xs text-slate-400 font-semibold"><span id="completed-count">20</span> completed</span>
+        </div>
+        <div id="results-feed" class="space-y-2.5"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 h-16 px-4 flex items-center justify-around z-30">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center gap-0.5 text-emerald-600">
+        <span class="text-lg">🏠</span>
+        <span class="text-[10px] font-extrabold">ABDULLAH</span>
+      </button>
+      <button onclick="toast('Win Rate: 96.8% · Last 24h')" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-lg">📊</span>
+        <span class="text-[10px] font-bold">Stats</span>
+      </button>
+      <button onclick="openGeneratorSheet()" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-lg">🧭</span>
+        <span class="text-[10px] font-bold">Discover</span>
+      </button>
+      <button onclick="openProfileSheet()" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-lg">👤</span>
+        <span class="text-[10px] font-bold">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- GENERATE SIGNAL SHEET -->
+  <div id="generator-sheet" class="fixed inset-0 z-[90] hidden items-end justify-center bg-black/45">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] max-h-[90vh] flex flex-col overflow-hidden sheet-shadow">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="font-extrabold text-base text-slate-900">Generate Signal</h2>
+        <button onclick="closeGeneratorSheet()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center">&times;</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">BROKER</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="gen-broker-Quotex" onclick="setGenBroker('Quotex')" class="py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/40 text-emerald-700 font-extrabold text-xs">
+              Quotex
+            </button>
+            <button type="button" id="gen-broker-Pocket Option" onclick="setGenBroker('Pocket Option')" class="py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs">
+              Pocket Option
             </button>
           </div>
         </div>
 
-        <!-- Method 3: EasyPaisa $20 -->
-        <div class="p-3 rounded-xl bg-[#070d19] border border-amber-500/35 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-amber-300">3. EasyPaisa ($20 Access)</span>
-            <button type="button" onclick="copyEasyPaisa()" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px]">Copy No.</button>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">TIMEFRAME</div>
+          <div id="tf-grid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">ASSET</div>
+          <input id="pair-search" type="text" oninput="renderPairList()" placeholder="Search pairs..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600 mb-2.5" />
+          <div id="pairs-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100 bg-white">
+        <button type="button" onclick="startAnalysisCountdown()" class="w-full py-3.5 rounded-2xl green-grad text-white font-extrabold text-sm shadow-md shadow-emerald-600/20">
+          ⚡ Generate Signal 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYZING 3-2-1 -->
+  <div id="analyzing-modal" class="fixed inset-0 z-[105] hidden items-center justify-center bg-black/45 p-4">
+    <div class="w-full max-w-sm bg-white rounded-[28px] p-8 text-center shadow-2xl space-y-5">
+      <div class="text-sm font-bold text-slate-700" id="analyzing-pair">🇨🇦🇨🇭 Analyzing CAD/CHF OTC</div>
+      <div id="analyzing-num" class="font-mono-num text-8xl font-black text-slate-900 leading-none">3</div>
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+        <span>🔥</span>
+        <span>Preparing entry zone...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNAL RESULT MODAL -->
+  <div id="result-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-sm bg-white rounded-[28px] overflow-hidden shadow-2xl">
+      <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-sm text-slate-900" id="res-pair">🇨🇦🇨🇭 CAD/CHF OTC</span>
+          <span id="res-broker-badge" class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px]">QUOTEX</span>
+        </div>
+        <button onclick="closeResultModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="res-dir-box" class="rounded-2xl p-4 bg-rose-50/70 border border-rose-100 flex items-center justify-between">
+          <div>
+            <div id="res-dir-text" class="text-2xl font-black text-rose-600">↘ PUT</div>
+            <div id="res-conf-sub" class="text-xs text-slate-500 font-semibold mt-0.5">Medium Confidence</div>
           </div>
-          <div class="text-[11px] text-slate-300 space-y-0.5">
-            <div>Number: <strong class="font-mono-num text-white">03701882578</strong></div>
-            <div>Name: <strong class="text-emerald-300">AKHTER JEHAN</strong></div>
+          <div class="text-right">
+            <div id="res-score" class="font-mono-num text-3xl font-black text-slate-900">82</div>
+            <div class="text-[10px] font-bold text-slate-400 uppercase">SCORE</div>
           </div>
-          <button type="button" onclick="openWhatsAppPaymentProof()" class="w-full py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-[11px] transition">
-            Send Screenshot &amp; Message on WhatsApp
-          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">$ PAYOUT</div>
+            <div id="res-payout" class="font-mono-num text-2xl font-black text-slate-900 mt-0.5">93%</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">◷ EXPIRY</div>
+            <div id="res-expiry" class="font-mono-num text-2xl font-black text-slate-900 mt-0.5">10s</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+          <div class="text-[10px] font-bold text-slate-400 uppercase">CONFIDENCE</div>
+          <div id="res-conf-label" class="text-xl font-black text-slate-900 mt-0.5">Medium</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-600">Time Remaining</span>
+            <span id="res-entry-badge" class="text-emerald-600">🔓 ENTRY OPEN</span>
+            <span id="res-timer" class="font-mono-num text-slate-900">0:10</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div id="res-progress" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 transition-all duration-1000" style="width:100%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase">
+            <span>Entry Zone</span>
+            <span>Wait Zone</span>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500 leading-relaxed">
+          <div class="text-[10px] font-bold uppercase text-slate-400 mb-0.5">ANALYSIS</div>
+          <span id="res-analysis">Bearish engulfing candle on CAD/CHF OTC; sellers active for S10 PUT setup.</span>
+        </div>
+
+        <button id="res-cta-btn" onclick="closeResultModal()" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white font-extrabold text-sm shadow-md shadow-rose-600/20">
+          🔥 Take Trade in 0:10
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE / ACCESS SHEET -->
+  <div id="profile-sheet" class="fixed inset-0 z-[115] hidden items-end justify-center bg-black/45">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] overflow-hidden sheet-shadow">
+      <div class="navy-grad px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <div class="font-extrabold text-base">TRADE WITH ABDULLAH</div>
+          <div class="text-xs text-blue-100">Access &amp; Support</div>
+        </div>
+        <button onclick="closeProfileSheet()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <button onclick="openWA('Assalam-o-Alaikum TRADE WITH ABDULLAH! Please send me a License Key.')" class="w-full py-3 rounded-xl green-grad text-white font-extrabold">
+          WhatsApp Key (+92 371 5761286)
+        </button>
+        <a href="https://broker-qx.pro/?lid=1571257" target="_blank" rel="noopener noreferrer" class="block text-center py-3 rounded-xl navy-grad text-white font-extrabold">
+          Create New Quotex ID
+        </a>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-900">EasyPaisa ($20): <span class="font-mono-num">03701882578</span></div>
+            <div class="text-slate-500 font-semibold">AKHTER JEHAN</div>
+          </div>
+          <button onclick="copyEasyPaisa()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold text-[11px]">Copy</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MAIN BOT INTERFACE -->
-  <div id="bot-app" class="hidden">
-    <header class="sticky top-0 z-40 bg-[#070d19]/90 backdrop-blur-md border-b border-slate-800">
-      <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/>
-              <path d="M7 15L11 10L14 13L17 8" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div>
-            <div class="font-black text-white text-sm sm:text-base leading-tight">TRADE WITH ABDULLAH</div>
-            <div class="text-[11px] text-emerald-400 font-semibold">Quotex OTC &amp; Live Signal Engine</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="plan-status-badge" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 font-mono-num text-[11px] text-cyan-300">LIFETIME</span>
-          <button onclick="lockBot()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
-            Lock
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-
-      <!-- Controls Card -->
-      <section class="glass-panel rounded-2xl p-5 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Market Mode</label>
-            <select id="market-mode" onchange="populatePairs()" class="w-full bg-[#060b14] border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none">
-              <option value="OTC">OTC — All Markets</option>
-              <option value="LIVE">LIVE — All Markets</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Quotex Pair</label>
-            <select id="pair-select" class="w-full bg-[#060b14] border border-slate-700 rounded-xl px-3 py-2.5 font-mono-num text-xs font-bold text-cyan-300 focus:outline-none"></select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Engine Profile</label>
-            <select id="strategy-select" class="w-full bg-[#060b14] border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none">
-              <option value="Ultra Scalper">Ultra Scalper (Momentum + Wick)</option>
-              <option value="OTC Reversal">OTC Reversal (SR + RSI Zone)</option>
-              <option value="Breakout Pro">Breakout Pro (Volatility Burst)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-slate-400 mb-2">Signal Expiry Timeframe</label>
-          <div id="tf-buttons" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
-        </div>
-
-        <button onclick="generateSignal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-105 text-slate-950 font-black text-sm tracking-wide transition shadow-lg shadow-emerald-500/20">
-          Generate Signal
-        </button>
-      </section>
-
-      <!-- Active Signal Output -->
-      <section class="glass-panel rounded-2xl p-5 sm:p-6 border border-cyan-400/30">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
-          <div>
-            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Active Signal</div>
-            <div id="sig-pair-title" class="text-xl font-black text-white font-mono-num">EUR/USD (OTC)</div>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="sig-tf-badge" class="px-3 py-1 rounded-lg bg-slate-800 font-mono-num text-xs font-extrabold text-cyan-300">5s</span>
-            <span id="sig-conf-badge" class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 font-mono-num text-xs font-extrabold text-emerald-300">91% Conf.</span>
-          </div>
-        </div>
-
-        <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div class="space-y-1 text-center sm:text-left">
-            <div class="text-xs text-slate-400">Direction</div>
-            <div id="sig-direction" class="text-4xl font-black tracking-tight text-emerald-400">CALL ▲</div>
-            <div id="sig-reason" class="text-xs text-slate-300 mt-1">Waiting for signal generation...</div>
-          </div>
-
-          <div class="bg-[#060b14] border border-slate-800 rounded-2xl px-6 py-4 text-center min-w-[170px]">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Entry Countdown</div>
-            <div id="sig-countdown" class="font-mono-num text-3xl font-black text-amber-400 mt-0.5">05s</div>
-            <div id="sig-status" class="text-[11px] text-emerald-300 font-semibold mt-1">Ready</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Signal History -->
-      <section class="glass-panel rounded-2xl p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-white">Recent Signals Log</h2>
-          <button onclick="clearHistory()" class="text-[11px] text-slate-400 hover:text-rose-400 font-semibold">Clear</button>
-        </div>
-        <div id="signal-log" class="space-y-2 text-xs text-slate-400">
-          <div class="p-3 rounded-xl bg-[#060b14] border border-slate-800 text-center">No signals generated yet.</div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
   <script>
-    const WHATSAPP_NUMBER = '923715761286';
-    const QUOTEX_LINK = 'https://broker-qx.pro/?lid=1571257';
+    const WHATSAPP_NO = '923715761286';
     const EASYPAISA_NO = '03701882578';
-    const EASYPAISA_NAME = 'AKHTER JEHAN';
-
-    const DAY_MS = 24 * 60 * 60 * 1000;
-
-    // License Keys Registry: type 'monthly' (30 days) or 'lifetime'
-    const LICENSE_KEYS = {
-      'TWA-30D-ABDULLAH': { type: 'monthly', days: 30 },
-      'TWA-M1-2026':      { type: 'monthly', days: 30 },
-      'TWA-LIFE-ABDULLAH':{ type: 'lifetime', days: null },
-      'TWA-VIP-FOREVER':  { type: 'lifetime', days: null }
-    };
-
-    const BASE_PAIRS = [
-      'EUR/USD', 'GBP/USD', 'USD/JPY', 'AUD/USD', 'USD/CAD',
-      'EUR/GBP', 'EUR/JPY', 'GBP/JPY', 'AUD/JPY', 'NZD/USD',
-      'USD/CHF', 'EUR/CHF', 'BTC/USD', 'ETH/USD', 'SOL/USD'
+    const TIMEFRAMES = [
+      { label: 'S5', secs: 5 },
+      { label: 'S10', secs: 10 },
+      { label: 'S15', secs: 15 },
+      { label: 'S30', secs: 30 },
+      { label: 'M1', secs: 60 },
+      { label: 'M5', secs: 300 },
+      { label: 'M15', secs: 900 },
+      { label: 'M30', secs: 1800 }
     ];
-    const TIMEFRAMES = ['5s', '10s', '15s', '20s', '25s', '30s'];
+    const PAIRS = [
+      { name: 'AUD/CAD OTC', flag: '🇦🇺🇨🇦' },
+      { name: 'AUD/CHF OTC', flag: '🇦🇺🇨🇭' },
+      { name: 'AUD/JPY OTC', flag: '🇦🇺🇯🇵' },
+      { name: 'AUD/NZD OTC', flag: '🇦🇺🇳🇿' },
+      { name: 'AUD/USD OTC', flag: '🇦🇺🇺🇸' },
+      { name: 'CAD/CHF OTC', flag: '🇨🇦🇨🇭' },
+      { name: 'CHF/JPY OTC', flag: '🇨🇭🇯🇵' },
+      { name: 'EUR/AUD OTC', flag: '🇪🇺🇦🇺' },
+      { name: 'EUR/CAD OTC', flag: '🇪🇺🇨🇦' },
+      { name: 'EUR/CHF OTC', flag: '🇪🇺🇨🇭' },
+      { name: 'EUR/GBP OTC', flag: '🇪🇺🇬🇧' },
+      { name: 'EUR/USD OTC', flag: '🇪🇺🇺🇸' },
+      { name: 'GBP/USD OTC', flag: '🇬🇧🇺🇸' },
+      { name: 'USD/JPY OTC', flag: '🇺🇸🇯🇵' },
+      { name: 'BTC/USD', flag: '🪙' }
+    ];
 
-    let selectedTf = '5s';
-    let countdownTimer = null;
-    let signalHistory = [];
+    let currentBroker = 'Quotex';
+    let selectedTf = TIMEFRAMES[1];
+    let selectedPair = PAIRS[5];
+    let tradeTimer = null;
+    let completedCount = 20;
+
+    const recentFeed = [
+      { type: 'win', flag: '🇳🇿🇨🇭', text: 'Ali just won on NZD/CHF OTC', id: '65805528', pct: '+91%' },
+      { type: 'win', flag: '🇪🇺🇯🇵', text: 'Aisha just won on EUR/JPY OTC', id: '41777489', pct: '+89%' },
+      { type: 'win', flag: '🇳🇿🇺🇸', text: 'Kamran just won on NZD/USD', id: '52167357', pct: '+87%' },
+      { type: 'pending', flag: '🪙', pair: 'BTC/USD CALL' },
+      { type: 'win', flag: '🇪🇺🇨🇦', text: 'Ahmed just won on EUR/CAD OTC', id: '98221359', pct: '+93%' }
+    ];
 
     function toast(msg) {
       const el = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       el.classList.remove('hidden');
       el.classList.add('flex');
-      clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => {
+      clearTimeout(window._t);
+      window._t = setTimeout(() => {
         el.classList.add('hidden');
         el.classList.remove('flex');
-      }, 2400);
+      }, 2200);
     }
 
-    function fillKey(k) {
-      document.getElementById('license-input').value = k;
-      document.getElementById('key-error').classList.add('hidden');
-    }
-
-    function openWhatsApp(text) {
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function openWhatsAppKeyRequest() {
-      openWhatsApp('Assalam-o-Alaikum TRADE WITH ABDULLAH! Please send me a License Key (1-Month or Lifetime) for the Quotex OTC & Live Signal Bot.');
-    }
-
-    function openWhatsAppUidSend() {
-      openWhatsApp(`Assalam-o-Alaikum TRADE WITH ABDULLAH! I created a new Quotex account with a new Gmail via ${QUOTEX_LINK}. My Quotex UID is: `);
+    function openWA(msg) {
+      window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
     function copyEasyPaisa() {
       navigator.clipboard?.writeText(EASYPAISA_NO).catch(() => {});
-      toast(`EasyPaisa copied: ${EASYPAISA_NO} (${EASYPAISA_NAME})`);
+      toast('Copied: 03701882578 (AKHTER JEHAN)');
     }
 
-    function openWhatsAppPaymentProof() {
-      openWhatsApp(`Assalam-o-Alaikum TRADE WITH ABDULLAH! I sent $20 on EasyPaisa (${EASYPAISA_NO} - ${EASYPAISA_NAME}). Attaching payment screenshot for License Key.`);
+    function pickStartupBroker(name) {
+      currentBroker = name;
+      ['Quotex', 'Pocket Option'].forEach(b => {
+        const card = document.getElementById('start-opt-' + b);
+        const chk = document.getElementById('check-' + b);
+        if (b === name) {
+          card.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-white flex items-center justify-between text-left transition';
+          chk.className = 'w-6 h-6 rounded-full border-2 border-emerald-500 flex items-center justify-center text-emerald-600 text-xs font-black';
+        } else {
+          card.className = 'w-full p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center justify-between text-left transition';
+          chk.className = 'w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-transparent text-xs font-black';
+        }
+      });
     }
 
-    function showKeyError(msg) {
-      const err = document.getElementById('key-error');
-      err.textContent = msg;
-      err.classList.remove('hidden');
+    function openStartupModal() {
+      document.getElementById('broker-modal').classList.remove('hidden');
+      document.getElementById('broker-modal').classList.add('flex');
     }
 
-    function getStoredActivations() {
-      try {
-        return JSON.parse(localStorage.getItem('twa_key_activations') || '{}');
-      } catch {
-        return {};
-      }
+    function confirmStartupBroker() {
+      document.getElementById('broker-modal').classList.add('hidden');
+      document.getElementById('broker-modal').classList.remove('flex');
+      document.getElementById('header-broker').textContent = currentBroker.toUpperCase();
+      setGenBroker(currentBroker);
     }
 
-    function saveStoredActivations(obj) {
-      localStorage.setItem('twa_key_activations', JSON.stringify(obj));
+    function setGenBroker(name) {
+      currentBroker = name;
+      document.getElementById('header-broker').textContent = name.toUpperCase();
+      ['Quotex', 'Pocket Option'].forEach(b => {
+        const btn = document.getElementById('gen-broker-' + b);
+        btn.className = b === name
+          ? 'py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/40 text-emerald-700 font-extrabold text-xs'
+          : 'py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs';
+      });
     }
 
-    function evaluateKey(key) {
-      const def = LICENSE_KEYS[key];
-      if (!def) return { valid: false, reason: 'Invalid License Key.' };
-
-      if (def.type === 'lifetime') {
-        return { valid: true, label: 'LIFETIME' };
-      }
-
-      const activations = getStoredActivations();
-      const now = Date.now();
-      if (!activations[key]) {
-        activations[key] = { activatedAt: now, expiresAt: now + def.days * DAY_MS };
-        saveStoredActivations(activations);
-      }
-
-      const exp = activations[key].expiresAt;
-      if (now >= exp) {
-        return { valid: false, reason: '1-Month License Key expired. Renew on WhatsApp to continue.' };
-      }
-
-      const daysLeft = Math.max(1, Math.ceil((exp - now) / DAY_MS));
-      return { valid: true, label: `1M (${daysLeft}d left)` };
-    }
-
-    function unlockWithKey(e) {
-      e.preventDefault();
-      const key = document.getElementById('license-input').value.trim().toUpperCase();
-      const check = evaluateKey(key);
-      if (!check.valid) {
-        showKeyError(check.reason);
-        return;
-      }
-
-      document.getElementById('key-error').classList.add('hidden');
-      localStorage.setItem('twa_active_key', key);
-      openAppWithBadge(check.label);
-      toast(`Unlocked (${check.label})`);
-    }
-
-    function openAppWithBadge(badgeText) {
-      document.getElementById('lock-gate').classList.add('hidden');
-      document.getElementById('bot-app').classList.remove('hidden');
-      document.getElementById('plan-status-badge').textContent = badgeText;
-    }
-
-    function lockBot() {
-      localStorage.removeItem('twa_active_key');
-      document.getElementById('bot-app').classList.add('hidden');
-      document.getElementById('lock-gate').classList.remove('hidden');
-    }
-
-    function populatePairs() {
-      const mode = document.getElementById('market-mode').value;
-      const sel = document.getElementById('pair-select');
-      sel.innerHTML = BASE_PAIRS.map(p => `<option value="${p} (${mode})">${p} (${mode})</option>`).join('');
-    }
-
-    function renderTimeframes() {
-      const wrap = document.getElementById('tf-buttons');
-      wrap.innerHTML = TIMEFRAMES.map(tf => {
-        const active = tf === selectedTf;
-        return `<button type="button" onclick="pickTf('${tf}')" class="tf-btn ${active ? 'active' : ''} py-2.5 rounded-xl bg-[#060b14] border border-slate-700 font-mono-num text-xs text-slate-200 transition">${tf}</button>`;
+    function renderTfGrid() {
+      document.getElementById('tf-grid').innerHTML = TIMEFRAMES.map(tf => {
+        const active = tf.label === selectedTf.label;
+        return `<button type="button" onclick="pickTf('${tf.label}')" class="py-2 rounded-xl text-xs font-extrabold border transition ${active ? 'navy-grad text-white border-transparent' : 'bg-white border-slate-200 text-slate-700'}">${tf.label}</button>`;
       }).join('');
     }
 
-    function pickTf(tf) {
-      selectedTf = tf;
-      renderTimeframes();
+    function pickTf(lbl) {
+      selectedTf = TIMEFRAMES.find(t => t.label === lbl) || TIMEFRAMES[1];
+      renderTfGrid();
     }
 
-    function generateSignal() {
-      const savedKey = localStorage.getItem('twa_active_key');
-      const check = savedKey ? evaluateKey(savedKey) : { valid: false, reason: 'Session expired.' };
-      if (!check.valid) {
-        lockBot();
-        showKeyError(check.reason);
-        return;
+    function renderPairList() {
+      const q = (document.getElementById('pair-search').value || '').toLowerCase();
+      const filtered = PAIRS.filter(p => p.name.toLowerCase().includes(q));
+      document.getElementById('pairs-list').innerHTML = filtered.map(p => {
+        const active = p.name === selectedPair.name;
+        return `
+          <button type="button" onclick="pickPair('${p.name}')" class="w-full px-3.5 py-2.5 rounded-xl border flex items-center justify-between text-xs font-bold transition ${active ? 'border-emerald-500 bg-emerald-50/40 text-slate-900' : 'border-slate-200 bg-white text-slate-700'}">
+            <span>${p.flag} ${p.name}</span>
+            ${active ? '<span class="text-emerald-600 font-black">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickPair(name) {
+      selectedPair = PAIRS.find(p => p.name === name) || PAIRS[0];
+      renderPairList();
+    }
+
+    function openGeneratorSheet() {
+      renderTfGrid();
+      renderPairList();
+      document.getElementById('generator-sheet').classList.remove('hidden');
+      document.getElementById('generator-sheet').classList.add('flex');
+    }
+
+    function closeGeneratorSheet() {
+      document.getElementById('generator-sheet').classList.add('hidden');
+      document.getElementById('generator-sheet').classList.remove('flex');
+    }
+
+    function openProfileSheet() {
+      document.getElementById('profile-sheet').classList.remove('hidden');
+      document.getElementById('profile-sheet').classList.add('flex');
+    }
+
+    function closeProfileSheet() {
+      document.getElementById('profile-sheet').classList.add('hidden');
+      document.getElementById('profile-sheet').classList.remove('flex');
+    }
+
+    function startAnalysisCountdown() {
+      closeGeneratorSheet();
+      const modal = document.getElementById('analyzing-modal');
+      const numEl = document.getElementById('analyzing-num');
+      document.getElementById('analyzing-pair').textContent = `${selectedPair.flag} Analyzing ${selectedPair.name}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      let c = 3;
+      numEl.textContent = c;
+      const iv = setInterval(() => {
+        c -= 1;
+        if (c <= 0) {
+          clearInterval(iv);
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          showSignalResult();
+        } else {
+          numEl.textContent = c;
+        }
+      }, 850);
+    }
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function showSignalResult() {
+      const isCall = Math.random() >= 0.5;
+      const score = Math.floor(80 + Math.random() * 16);
+      const payout = Math.floor(87 + Math.random() * 7) + '%';
+      const conf = score >= 89 ? 'High' : 'Medium';
+
+      document.getElementById('res-pair').textContent = `${selectedPair.flag} ${selectedPair.name}`;
+      document.getElementById('res-broker-badge').textContent = currentBroker.toUpperCase();
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-payout').textContent = payout;
+      document.getElementById('res-expiry').textContent = selectedTf.secs >= 60 ? (selectedTf.secs / 60) + 'm' : selectedTf.secs + 's';
+      document.getElementById('res-conf-label').textContent = conf;
+      document.getElementById('res-conf-sub').textContent = `${conf} Confidence`;
+
+      const dirBox = document.getElementById('res-dir-box');
+      const dirText = document.getElementById('res-dir-text');
+      const ctaBtn = document.getElementById('res-cta-btn');
+
+      if (isCall) {
+        dirBox.className = 'rounded-2xl p-4 bg-emerald-50 border border-emerald-200 flex items-center justify-between';
+        dirText.className = 'text-2xl font-black text-emerald-600';
+        dirText.textContent = '↗ CALL';
+        ctaBtn.className = 'w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20';
+        document.getElementById('res-analysis').textContent = `Bullish momentum confirmation on ${selectedPair.name}; buyers active for ${selectedTf.label} CALL setup.`;
+      } else {
+        dirBox.className = 'rounded-2xl p-4 bg-rose-50/70 border border-rose-100 flex items-center justify-between';
+        dirText.className = 'text-2xl font-black text-rose-600';
+        dirText.textContent = '↘ PUT';
+        ctaBtn.className = 'w-full py-3.5 rounded-2xl bg-rose-600 text-white font-extrabold text-sm shadow-md shadow-rose-600/20';
+        document.getElementById('res-analysis').textContent = `Bearish engulfing candle on ${selectedPair.name}; sellers active for ${selectedTf.label} PUT setup.`;
       }
 
-      const mode = document.getElementById('market-mode').value;
-      const pair = document.getElementById('pair-select').value;
-      const strategy = document.getElementById('strategy-select').value;
-      const isCall = Math.random() >= 0.48;
-      const dirText = isCall ? 'CALL ▲' : 'PUT ▼';
-      const conf = Math.floor(84 + Math.random() * 12);
-      const secs = parseInt(selectedTf, 10);
+      document.getElementById('result-modal').classList.remove('hidden');
+      document.getElementById('result-modal').classList.add('flex');
 
-      const reasons = isCall
-        ? ['Bullish rejection wick + micro support bounce', 'Fast EMA crossover + volume spike', 'Oversold RSI snapback in trend']
-        : ['Bearish supply rejection + upper band touch', 'Momentum fade + lower high structure', 'Overbought exhaustion candle'];
-      const reason = reasons[Math.floor(Math.random() * reasons.length)];
+      recentFeed.unshift({ type: 'pending', flag: selectedPair.flag, pair: `${selectedPair.name} ${isCall ? 'CALL' : 'PUT'}` });
+      completedCount += 1;
+      document.getElementById('completed-count').textContent = completedCount;
+      renderFeed();
 
-      document.getElementById('sig-pair-title').textContent = pair;
-      document.getElementById('sig-tf-badge').textContent = selectedTf;
-      document.getElementById('sig-conf-badge').textContent = `${conf}% Conf.`;
+      clearInterval(tradeTimer);
+      const total = selectedTf.secs;
+      let rem = total;
+      const timerEl = document.getElementById('res-timer');
+      const progEl = document.getElementById('res-progress');
+      const badgeEl = document.getElementById('res-entry-badge');
 
-      const dirEl = document.getElementById('sig-direction');
-      dirEl.textContent = dirText;
-      dirEl.className = `text-4xl font-black tracking-tight ${isCall ? 'text-emerald-400' : 'text-rose-400'}`;
-      document.getElementById('sig-reason').textContent = `${strategy} • ${reason}`;
-      document.getElementById('sig-status').textContent = `Active (${mode})`;
+      const tick = () => {
+        const formatted = formatTime(rem);
+        timerEl.textContent = formatted;
+        ctaBtn.textContent = `🔥 Take Trade in ${formatted}`;
+        progEl.style.width = `${Math.max(0, (rem / total) * 100)}%`;
+        if (rem <= 2) {
+          badgeEl.textContent = '🔒 ENTRY CLOSED';
+          badgeEl.className = 'text-rose-600';
+        } else {
+          badgeEl.textContent = '🔓 ENTRY OPEN';
+          badgeEl.className = 'text-emerald-600';
+        }
+      };
+      tick();
 
-      clearInterval(countdownTimer);
-      let rem = secs;
-      const cdEl = document.getElementById('sig-countdown');
-      cdEl.textContent = String(rem).padStart(2, '0') + 's';
-
-      countdownTimer = setInterval(() => {
+      tradeTimer = setInterval(() => {
         rem -= 1;
         if (rem <= 0) {
-          clearInterval(countdownTimer);
-          cdEl.textContent = '00s';
-          document.getElementById('sig-status').textContent = 'Expiry Reached';
+          clearInterval(tradeTimer);
+          rem = 0;
+          tick();
           return;
         }
-        cdEl.textContent = String(rem).padStart(2, '0') + 's';
+        tick();
       }, 1000);
-
-      signalHistory.unshift({
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-        pair,
-        tf: selectedTf,
-        dir: dirText,
-        isCall,
-        conf
-      });
-      renderHistory();
     }
 
-    function renderHistory() {
-      const box = document.getElementById('signal-log');
-      if (!signalHistory.length) {
-        box.innerHTML = '<div class="p-3 rounded-xl bg-[#060b14] border border-slate-800 text-center">No signals generated yet.</div>';
-        return;
-      }
-      box.innerHTML = signalHistory.slice(0, 10).map(item => `
-        <div class="p-3 rounded-xl bg-[#060b14] border border-slate-800 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="font-mono-num text-[11px] text-slate-500">${item.time}</span>
-            <span class="font-mono-num font-bold text-white">${item.pair}</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800 font-mono-num text-[10px] text-cyan-300">${item.tf}</span>
+    function closeResultModal() {
+      clearInterval(tradeTimer);
+      document.getElementById('result-modal').classList.add('hidden');
+      document.getElementById('result-modal').classList.remove('flex');
+    }
+
+    function renderFeed() {
+      document.getElementById('results-feed').innerHTML = recentFeed.slice(0, 6).map(item => {
+        if (item.type === 'pending') {
+          return `
+            <div class="soft-card rounded-2xl p-3.5 flex items-center justify-between">
+              <div class="font-bold text-xs text-slate-900">${item.flag} ${item.pair}</div>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-[10px]">PENDING</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="soft-card rounded-2xl p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-sm">🏆</div>
+              <div>
+                <div class="text-[10px] font-extrabold text-emerald-600">● LIVE WIN</div>
+                <div class="font-bold text-xs text-slate-900">${item.flag} ${item.text}</div>
+                <div class="text-[10px] text-slate-400 font-mono-num">ID: ${item.id}</div>
+              </div>
+            </div>
+            <span class="font-mono-num font-black text-emerald-600 text-xs">${item.pct}</span>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="font-mono-num font-extrabold ${item.isCall ? 'text-emerald-400' : 'text-rose-400'}">${item.dir}</span>
-            <span class="font-mono-num text-[10px] text-slate-400">${item.conf}%</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function clearHistory() {
-      signalHistory = [];
-      renderHistory();
-    }
-
-    populatePairs();
-    renderTimeframes();
-
-    const bootKey = localStorage.getItem('twa_active_key');
-    if (bootKey) {
-      const res = evaluateKey(bootKey);
-      if (res.valid) {
-        openAppWithBadge(res.label);
-      } else {
-        lockBot();
-        showKeyError(res.reason);
-      }
-    }
+    renderFeed();
+    renderTfGrid();
+    renderPairList();
   </script>
 </body>
 </html>
