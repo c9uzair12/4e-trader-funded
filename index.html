@@ -1,1 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADE WITH ABDULLAH | AI Signal Bot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #eef2ec;
+      --surface: #ffffff;
+      --navy-1: #001c73;
+      --navy-2: #002da8;
+      --green-1: #0aa347;
+      --green-2: #12b855;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: #0f172a;
+      margin: 0;
+      padding-bottom: 78px;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .navy-grad {
+      background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%);
+    }
+    .green-grad {
+      background: linear-gradient(135deg, var(--green-1) 0%, var(--green-2) 100%);
+    }
+    .soft-card {
+      background: var(--surface);
+      border: 1px solid #e6ece7;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sheet-shadow {
+      box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.16);
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 22s linear infinite;
+    }
+  </style>
+</head>
+<body class="antialiased">
 
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[140] hidden items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Done</span>
+  </div>
+
+  <!-- PASSWORD / LICENSE GATE (FIRST SCREEN ON LINK OPEN) -->
+  <div id="password-gate" class="fixed inset-0 z-[120] flex items-center justify-center bg-[#eef2ec] p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-[28px] overflow-hidden sheet-shadow border border-slate-200/80 my-auto">
+      <div class="navy-grad px-5 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center font-black text-sm">TWA</div>
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-emerald-300">PASSWORD PROTECTED</div>
+            <h1 class="text-base font-black leading-tight">TRADE WITH ABDULLAH</h1>
+          </div>
+        </div>
+        <!-- WhatsApp Logo Button -->
+        <button type="button" onclick="openWA('Assalam-o-Alaikum TRADE WITH ABDULLAH! Please send me the access password / license key.')" title="WhatsApp Support" class="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center shadow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-3.2-.6-2.7-1.1-4.5-3.8-4.6-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.5.6-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.8-.1 1.4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <form onsubmit="unlockWithPassword(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-1.5">Enter Password / License Key</label>
+            <input id="gate-password" type="password" required placeholder="Enter access password" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-emerald-500 font-mono-num text-sm text-slate-900 focus:outline-none" />
+          </div>
+          <div id="gate-error" class="hidden text-xs font-bold text-rose-600"></div>
+          <button type="submit" class="w-full py-3.5 rounded-2xl green-grad text-white font-extrabold text-sm shadow-md shadow-emerald-600/20">
+            Unlock Bot
+          </button>
+        </form>
+
+        <!-- Method 2: Quotex New Account + UID -->
+        <div class="p-3.5 rounded-2xl bg-[#f7f9f6] border border-slate-200 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 font-extrabold text-slate-900">
+              <!-- Quotex Logo SVG -->
+              <span class="w-6 h-6 rounded-lg bg-[#001c73] flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 17L10 11L14 14L20 7" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Option 2: New Quotex Account</span>
+            </div>
+            <a href="https://broker-qx.pro/?lid=1571257" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg navy-grad text-white font-bold text-[11px]">
+              Open Link
+            </a>
+          </div>
+          <p class="text-[11px] text-slate-500">Create a new Quotex ID with a new Gmail, then send your UID on WhatsApp.</p>
+          <div class="flex gap-2">
+            <input id="gate-uid" type="text" placeholder="Enter Quotex UID" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono-num text-xs focus:outline-none" />
+            <button type="button" onclick="sendUidWhatsApp()" class="px-3 py-2 rounded-xl bg-[#25D366] text-white font-extrabold text-[11px] flex items-center gap-1.5 shrink-0">
+              <span>Send UID</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Method 3: EasyPaisa $20 + Proof -->
+        <div class="p-3.5 rounded-2xl bg-[#f7f9f6] border border-slate-200 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 font-extrabold text-slate-900">
+              <!-- EasyPaisa Logo SVG -->
+              <span class="w-6 h-6 rounded-lg bg-[#00a651] text-white flex items-center justify-center font-black text-[10px]">EP</span>
+              <span>Option 3: EasyPaisa ($20)</span>
+            </div>
+            <button type="button" onclick="copyEasyPaisa()" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-[11px]">
+              Copy No.
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-600">
+            <span>No: <strong class="font-mono-num text-slate-900">03701882578</strong></span>
+            <span>Name: <strong class="text-slate-900">AKHTER JEHAN</strong></span>
+          </div>
+          <div class="flex gap-2">
+            <input id="gate-tid" type="text" placeholder="Trx ID / Payment Note" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono-num text-xs focus:outline-none" />
+            <button type="button" onclick="sendPaymentProofWhatsApp()" class="px-3 py-2 rounded-xl navy-grad text-white font-extrabold text-[11px] shrink-0">
+              Send Proof
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STARTUP BROKER MODAL -->
+  <div id="broker-modal" class="fixed inset-0 z-[100] hidden items-end justify-center bg-[#eef2ec]/95 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] overflow-hidden sheet-shadow">
+      <div class="navy-grad px-5 py-5 text-white">
+        <div class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+          <span>⚡</span>
+          <span>Choose your broker</span>
+        </div>
+        <p class="text-xs text-blue-100 mt-1">Signals will be tuned for your platform</p>
+      </div>
+
+      <div class="p-4 space-y-3 bg-white">
+        <button type="button" id="start-opt-Quotex" onclick="pickStartupBroker('Quotex')" class="w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-white flex items-center justify-between text-left transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#001c73] flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L10 11L14 14L20 7" stroke="#22c55e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">Quotex</div>
+              <div class="text-xs text-slate-500">Trades from 5s - classic OTC</div>
+            </div>
+          </div>
+          <span id="check-Quotex" class="w-6 h-6 rounded-full border-2 border-emerald-500 flex items-center justify-center text-emerald-600 text-xs font-black">✓</span>
+        </button>
+
+        <button type="button" id="start-opt-Pocket Option" onclick="pickStartupBroker('Pocket Option')" class="w-full p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center justify-between text-left transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white font-black text-xs">PO</div>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">Pocket Option</div>
+              <div class="text-xs text-slate-500">Trades from 3s - ultra-fast scalping</div>
+            </div>
+          </div>
+          <span id="check-Pocket Option" class="w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-transparent text-xs font-black">✓</span>
+        </button>
+
+        <button type="button" onclick="confirmStartupBroker()" class="w-full py-3.5 rounded-2xl green-grad text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 active:scale-[0.99] transition">
+          ⚡ Continue 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" class="hidden max-w-md mx-auto min-h-screen bg-[#eef2ec]">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      <div class="px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full navy-grad text-white flex items-center justify-center font-black text-xs">TWA</div>
+          <div>
+            <div class="font-black text-sm tracking-tight text-slate-900 leading-tight">TRADE WITH ABDULLAH</div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Live AI · <span id="online-count" class="font-mono-num">1,458</span> online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openStartupModal()" class="px-2.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-[11px] flex items-center gap-1">
+            <span>✔</span>
+            <span id="header-broker">QUOTEX</span>
+          </button>
+          <button onclick="lockApp()" class="px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[11px]">Lock</button>
+        </div>
+      </div>
+
+      <!-- Live Ticker -->
+      <div class="bg-[#f7f9f6] border-t border-slate-100 py-1.5 overflow-hidden text-[11px] font-bold">
+        <div class="ticker-track gap-6 px-4 text-slate-700">
+          <span><span class="text-emerald-600">●</span> EUR/USD CALL · WIN +87%</span>
+          <span><span class="text-rose-600">●</span> GBP/JPY PUT · WIN +85%</span>
+          <span><span class="text-emerald-600">●</span> BTC/USD CALL · WIN +91%</span>
+          <span><span class="text-emerald-600">●</span> EUR/USD CALL · WIN +87%</span>
+          <span><span class="text-rose-600">●</span> GBP/JPY PUT · WIN +85%</span>
+          <span><span class="text-emerald-600">●</span> BTC/USD CALL · WIN +91%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="p-4 space-y-4">
+
+      <!-- ACTIVE & WIN RATE -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="green-grad rounded-2xl p-4 text-white shadow-sm">
+          <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            <span>ACTIVE</span>
+          </div>
+          <div id="stat-active" class="font-mono-num text-3xl font-black mt-1">16</div>
+          <div class="text-[11px] text-emerald-100 mt-1">Live signals running</div>
+        </div>
+
+        <div class="navy-grad rounded-2xl p-4 text-white shadow-sm">
+          <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-blue-200">
+            <span>📈</span>
+            <span>WIN RATE</span>
+          </div>
+          <div id="stat-winrate" class="font-mono-num text-3xl font-black mt-1">96.8%</div>
+          <div class="text-[11px] text-blue-200 mt-1">Last 24h</div>
+        </div>
+      </section>
+
+      <!-- Generate CTA -->
+      <button onclick="openGeneratorSheet()" class="w-full py-4 rounded-2xl navy-grad text-white font-black text-base shadow-md shadow-blue-950/20 flex items-center justify-center gap-2 active:scale-[0.99] transition">
+        <span>⚡</span>
+        <span>Generate Signal</span>
+        <span>✨</span>
+      </button>
+
+      <!-- Licensed to -->
+      <div class="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+        <span>🔒</span>
+        <span>Plan:</span>
+        <strong id="plan-label" class="text-slate-900 font-extrabold">1-Month</strong>
+      </div>
+
+      <!-- Active Card -->
+      <section class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-1.5 font-extrabold text-sm text-slate-900">
+            <span>Active</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <span class="text-xs text-slate-400 font-semibold"><span id="active-live-txt">16</span> live</span>
+        </div>
+
+        <div class="soft-card rounded-2xl p-6 text-center">
+          <div class="text-3xl mb-1.5">📊</div>
+          <div class="font-bold text-sm text-slate-800">Tap Generate Signal to start</div>
+          <div class="text-xs text-slate-400 mt-0.5"><span id="active-net-txt">16</span> signals running across the network</div>
+        </div>
+      </section>
+
+      <!-- Recent Results -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <div class="font-extrabold text-sm text-slate-900">Recent Results</div>
+          <span class="text-xs text-slate-400 font-semibold"><span id="completed-count">20</span> completed</span>
+        </div>
+        <div id="results-feed" class="space-y-2.5"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 h-16 px-4 flex items-center justify-around z-30">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center gap-0.5 text-emerald-600">
+        <span class="text-lg">🏠</span>
+        <span class="text-[10px] font-extrabold">ABDULLAH</span>
+      </button>
+      <button onclick="toast('Win Rate: 96.8% · Last 24h')" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-lg">📊</span>
+        <span class="text-[10px] font-bold">Stats</span>
+      </button>
+      <button onclick="openGeneratorSheet()" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-lg">🧭</span>
+        <span class="text-[10px] font-bold">Discover</span>
+      </button>
+      <button onclick="openProfileSheet()" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-lg">👤</span>
+        <span class="text-[10px] font-bold">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- GENERATE SIGNAL SHEET -->
+  <div id="generator-sheet" class="fixed inset-0 z-[90] hidden items-end justify-center bg-black/45">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] max-h-[90vh] flex flex-col overflow-hidden sheet-shadow">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="font-extrabold text-base text-slate-900">Generate Signal</h2>
+        <button onclick="closeGeneratorSheet()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center">&times;</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">BROKER</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="gen-broker-Quotex" onclick="setGenBroker('Quotex')" class="py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/40 text-emerald-700 font-extrabold text-xs">Quotex</button>
+            <button type="button" id="gen-broker-Pocket Option" onclick="setGenBroker('Pocket Option')" class="py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs">Pocket Option</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">TIMEFRAME</div>
+          <div id="tf-grid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">ASSET</div>
+          <input id="pair-search" type="text" oninput="renderPairList()" placeholder="Search pairs..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600 mb-2.5" />
+          <div id="pairs-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100 bg-white">
+        <button type="button" onclick="startAnalysisCountdown()" class="w-full py-3.5 rounded-2xl green-grad text-white font-extrabold text-sm shadow-md shadow-emerald-600/20">⚡ Generate Signal 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYZING 3-2-1 -->
+  <div id="analyzing-modal" class="fixed inset-0 z-[105] hidden items-center justify-center bg-black/45 p-4">
+    <div class="w-full max-w-sm bg-white rounded-[28px] p-8 text-center shadow-2xl space-y-5">
+      <div class="text-sm font-bold text-slate-700" id="analyzing-pair">🇨🇦🇨🇭 Analyzing CAD/CHF OTC</div>
+      <div id="analyzing-num" class="font-mono-num text-8xl font-black text-slate-900 leading-none">3</div>
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+        <span>🔥</span>
+        <span>Preparing entry zone...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNAL RESULT MODAL -->
+  <div id="result-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-sm bg-white rounded-[28px] overflow-hidden shadow-2xl">
+      <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-sm text-slate-900" id="res-pair">🇨🇦🇨🇭 CAD/CHF OTC</span>
+          <span id="res-broker-badge" class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px]">QUOTEX</span>
+        </div>
+        <button onclick="closeResultModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="res-dir-box" class="rounded-2xl p-4 bg-rose-50/70 border border-rose-100 flex items-center justify-between">
+          <div>
+            <div id="res-dir-text" class="text-2xl font-black text-rose-600">↘ PUT</div>
+            <div id="res-conf-sub" class="text-xs text-slate-500 font-semibold mt-0.5">Medium Confidence</div>
+          </div>
+          <div class="text-right">
+            <div id="res-score" class="font-mono-num text-3xl font-black text-slate-900">82</div>
+            <div class="text-[10px] font-bold text-slate-400 uppercase">SCORE</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">$ PAYOUT</div>
+            <div id="res-payout" class="font-mono-num text-2xl font-black text-slate-900 mt-0.5">93%</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">◷ EXPIRY</div>
+            <div id="res-expiry" class="font-mono-num text-2xl font-black text-slate-900 mt-0.5">10s</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+          <div class="text-[10px] font-bold text-slate-400 uppercase">CONFIDENCE</div>
+          <div id="res-conf-label" class="text-xl font-black text-slate-900 mt-0.5">Medium</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-600">Time Remaining</span>
+            <span id="res-entry-badge" class="text-emerald-600">🔓 ENTRY OPEN</span>
+            <span id="res-timer" class="font-mono-num text-slate-900">0:10</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div id="res-progress" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 transition-all duration-1000" style="width:100%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase">
+            <span>Entry Zone</span>
+            <span>Wait Zone</span>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500 leading-relaxed">
+          <div class="text-[10px] font-bold uppercase text-slate-400 mb-0.5">ANALYSIS</div>
+          <span id="res-analysis">Bearish engulfing candle on CAD/CHF OTC; sellers active for S10 PUT setup.</span>
+        </div>
+
+        <button id="res-cta-btn" onclick="closeResultModal()" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white font-extrabold text-sm shadow-md shadow-rose-600/20">🔥 Take Trade in 0:10</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE / ACCESS SHEET -->
+  <div id="profile-sheet" class="fixed inset-0 z-[115] hidden items-end justify-center bg-black/45">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] overflow-hidden sheet-shadow">
+      <div class="navy-grad px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <div class="font-extrabold text-base">TRADE WITH ABDULLAH</div>
+          <div class="text-xs text-blue-100">Access &amp; Support</div>
+        </div>
+        <button onclick="closeProfileSheet()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <button onclick="openWA('Assalam-o-Alaikum TRADE WITH ABDULLAH! Please send me a License Key.')" class="w-full py-3 rounded-xl bg-[#25D366] text-white font-extrabold">WhatsApp (+92 371 5761286)</button>
+        <a href="https://broker-qx.pro/?lid=1571257" target="_blank" rel="noopener noreferrer" class="block text-center py-3 rounded-xl navy-grad text-white font-extrabold">New Quotex ID</a>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-900">EasyPaisa ($20): <span class="font-mono-num">03701882578</span></div>
+            <div class="text-slate-500 font-semibold">AKHTER JEHAN</div>
+          </div>
+          <button onclick="copyEasyPaisa()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold text-[11px]">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NO = '923715761286';
+    const QUOTEX_LINK = 'https://broker-qx.pro/?lid=1571257';
+    const EASYPAISA_NO = '03701882578';
+    const EASYPAISA_NAME = 'AKHTER JEHAN';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    // 1-Month (30 days) and Lifetime passwords
+    const PASSWORDS = {
+      'TWA-30D-ABDULLAH': { type: 'monthly', days: 30 },
+      'TWA-LIFE-ABDULLAH': { type: 'lifetime', days: null }
+    };
+
+    const TIMEFRAMES = [
+      { label: 'S5', secs: 5 }, { label: 'S10', secs: 10 }, { label: 'S15', secs: 15 }, { label: 'S30', secs: 30 },
+      { label: 'M1', secs: 60 }, { label: 'M5', secs: 300 }, { label: 'M15', secs: 900 }, { label: 'M30', secs: 1800 }
+    ];
+    const PAIRS = [
+      { name: 'AUD/CAD OTC', flag: '🇦🇺🇨🇦' }, { name: 'AUD/CHF OTC', flag: '🇦🇺🇨🇭' }, { name: 'AUD/JPY OTC', flag: '🇦🇺🇯🇵' },
+      { name: 'AUD/NZD OTC', flag: '🇦🇺🇳🇿' }, { name: 'AUD/USD OTC', flag: '🇦🇺🇺🇸' }, { name: 'CAD/CHF OTC', flag: '🇨🇦🇨🇭' },
+      { name: 'CHF/JPY OTC', flag: '🇨🇭🇯🇵' }, { name: 'EUR/AUD OTC', flag: '🇪🇺🇦🇺' }, { name: 'EUR/CAD OTC', flag: '🇪🇺🇨🇦' },
+      { name: 'EUR/CHF OTC', flag: '🇪🇺🇨🇭' }, { name: 'EUR/GBP OTC', flag: '🇪🇺🇬🇧' }, { name: 'EUR/USD OTC', flag: '🇪🇺🇺🇸' },
+      { name: 'GBP/USD OTC', flag: '🇬🇧🇺🇸' }, { name: 'USD/JPY OTC', flag: '🇺🇸🇯🇵' }, { name: 'BTC/USD', flag: '🪙' }
+    ];
+
+    let currentBroker = 'Quotex';
+    let selectedTf = TIMEFRAMES[1];
+    let selectedPair = PAIRS[5];
+    let tradeTimer = null;
+    let completedCount = 20;
+
+    const recentFeed = [
+      { type: 'win', flag: '🇳🇿🇨🇭', text: 'Ali just won on NZD/CHF OTC', id: '65805528', pct: '+91%' },
+      { type: 'win', flag: '🇪🇺🇯🇵', text: 'Aisha just won on EUR/JPY OTC', id: '41777489', pct: '+89%' },
+      { type: 'win', flag: '🇳🇿🇺🇸', text: 'Kamran just won on NZD/USD', id: '52167357', pct: '+87%' },
+      { type: 'pending', flag: '🪙', pair: 'BTC/USD CALL' },
+      { type: 'win', flag: '🇪🇺🇨🇦', text: 'Ahmed just won on EUR/CAD OTC', id: '98221359', pct: '+93%' }
+    ];
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden'); el.classList.add('flex');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2200);
+    }
+
+    function openWA(msg) {
+      window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendUidWhatsApp() {
+      const uid = document.getElementById('gate-uid').value.trim();
+      if (!uid) return toast('Enter Quotex UID first.');
+      openWA(`Assalam-o-Alaikum TRADE WITH ABDULLAH! New Quotex ID created via ${QUOTEX_LINK} with new Gmail. UID: ${uid}`);
+    }
+
+    function sendPaymentProofWhatsApp() {
+      const tid = document.getElementById('gate-tid').value.trim();
+      openWA(`Assalam-o-Alaikum TRADE WITH ABDULLAH! Paid $20 on EasyPaisa (${EASYPAISA_NO} - ${EASYPAISA_NAME}). Trx ID: ${tid || 'Attached screenshot'}.`);
+    }
+
+    function copyEasyPaisa() {
+      navigator.clipboard?.writeText(EASYPAISA_NO).catch(() => {});
+      toast(`Copied: ${EASYPAISA_NO} (${EASYPAISA_NAME})`);
+    }
+
+    function showGateError(msg) {
+      const el = document.getElementById('gate-error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function evaluatePassword(pw) {
+      const def = PASSWORDS[pw];
+      if (!def) return { valid: false, reason: 'Invalid password or license key.' };
+      if (def.type === 'lifetime') return { valid: true, label: 'Lifetime' };
+
+      const store = JSON.parse(localStorage.getItem('twa_pw_exp') || '{}');
+      const now = Date.now();
+      if (!store[pw]) {
+        store[pw] = now + def.days * DAY_MS;
+        localStorage.setItem('twa_pw_exp', JSON.stringify(store));
+      }
+      if (now >= store[pw]) return { valid: false, reason: '1-Month password expired. Renew on WhatsApp.' };
+      const daysLeft = Math.max(1, Math.ceil((store[pw] - now) / DAY_MS));
+      return { valid: true, label: `1-Month (${daysLeft}d)` };
+    }
+
+    function unlockWithPassword(e) {
+      e.preventDefault();
+      const pw = document.getElementById('gate-password').value.trim().toUpperCase();
+      const res = evaluatePassword(pw);
+      if (!res.valid) return showGateError(res.reason);
+
+      document.getElementById('gate-error').classList.add('hidden');
+      localStorage.setItem('twa_session_pw', pw);
+      document.getElementById('password-gate').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      document.getElementById('plan-label').textContent = res.label;
+      openStartupModal();
+    }
+
+    function lockApp() {
+      localStorage.removeItem('twa_session_pw');
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('password-gate').classList.remove('hidden');
+    }
+
+    function pickStartupBroker(name) {
+      currentBroker = name;
+      ['Quotex', 'Pocket Option'].forEach(b => {
+        const card = document.getElementById('start-opt-' + b);
+        const chk = document.getElementById('check-' + b);
+        if (b === name) {
+          card.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-white flex items-center justify-between text-left transition';
+          chk.className = 'w-6 h-6 rounded-full border-2 border-emerald-500 flex items-center justify-center text-emerald-600 text-xs font-black';
+        } else {
+          card.className = 'w-full p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center justify-between text-left transition';
+          chk.className = 'w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-transparent text-xs font-black';
+        }
+      });
+    }
+
+    function openStartupModal() {
+      document.getElementById('broker-modal').classList.remove('hidden');
+      document.getElementById('broker-modal').classList.add('flex');
+    }
+
+    function confirmStartupBroker() {
+      document.getElementById('broker-modal').classList.add('hidden');
+      document.getElementById('broker-modal').classList.remove('flex');
+      document.getElementById('header-broker').textContent = currentBroker.toUpperCase();
+      setGenBroker(currentBroker);
+    }
+
+    function setGenBroker(name) {
+      currentBroker = name;
+      document.getElementById('header-broker').textContent = name.toUpperCase();
+      ['Quotex', 'Pocket Option'].forEach(b => {
+        const btn = document.getElementById('gen-broker-' + b);
+        btn.className = b === name
+          ? 'py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/40 text-emerald-700 font-extrabold text-xs'
+          : 'py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs';
+      });
+    }
+
+    function renderTfGrid() {
+      document.getElementById('tf-grid').innerHTML = TIMEFRAMES.map(tf => {
+        const active = tf.label === selectedTf.label;
+        return `<button type="button" onclick="pickTf('${tf.label}')" class="py-2 rounded-xl text-xs font-extrabold border transition ${active ? 'navy-grad text-white border-transparent' : 'bg-white border-slate-200 text-slate-700'}">${tf.label}</button>`;
+      }).join('');
+    }
+
+    function pickTf(lbl) { selectedTf = TIMEFRAMES.find(t => t.label === lbl) || TIMEFRAMES[1]; renderTfGrid(); }
+
+    function renderPairList() {
+      const q = (document.getElementById('pair-search').value || '').toLowerCase();
+      const filtered = PAIRS.filter(p => p.name.toLowerCase().includes(q));
+      document.getElementById('pairs-list').innerHTML = filtered.map(p => {
+        const active = p.name === selectedPair.name;
+        return `<button type="button" onclick="pickPair('${p.name}')" class="w-full px-3.5 py-2.5 rounded-xl border flex items-center justify-between text-xs font-bold transition ${active ? 'border-emerald-500 bg-emerald-50/40 text-slate-900' : 'border-slate-200 bg-white text-slate-700'}"><span>${p.flag} ${p.name}</span>${active ? '<span class="text-emerald-600 font-black">✓</span>' : ''}</button>`;
+      }).join('');
+    }
+
+    function pickPair(name) { selectedPair = PAIRS.find(p => p.name === name) || PAIRS[0]; renderPairList(); }
+
+    function openGeneratorSheet() { renderTfGrid(); renderPairList(); document.getElementById('generator-sheet').classList.remove('hidden'); document.getElementById('generator-sheet').classList.add('flex'); }
+    function closeGeneratorSheet() { document.getElementById('generator-sheet').classList.add('hidden'); document.getElementById('generator-sheet').classList.remove('flex'); }
+    function openProfileSheet() { document.getElementById('profile-sheet').classList.remove('hidden'); document.getElementById('profile-sheet').classList.add('flex'); }
+    function closeProfileSheet() { document.getElementById('profile-sheet').classList.add('hidden'); document.getElementById('profile-sheet').classList.remove('flex'); }
+
+    function startAnalysisCountdown() {
+      closeGeneratorSheet();
+      const modal = document.getElementById('analyzing-modal');
+      const numEl = document.getElementById('analyzing-num');
+      document.getElementById('analyzing-pair').textContent = `${selectedPair.flag} Analyzing ${selectedPair.name}`;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+
+      let c = 3; numEl.textContent = c;
+      const iv = setInterval(() => {
+        c -= 1;
+        if (c <= 0) { clearInterval(iv); modal.classList.add('hidden'); modal.classList.remove('flex'); showSignalResult(); }
+        else { numEl.textContent = c; }
+      }, 850);
+    }
+
+    function formatTime(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+
+    function showSignalResult() {
+      const pw = localStorage.getItem('twa_session_pw');
+      if (!pw || !evaluatePassword(pw).valid) return lockApp();
+
+      const isCall = Math.random() >= 0.5;
+      const score = Math.floor(80 + Math.random() * 16);
+      const payout = Math.floor(87 + Math.random() * 7) + '%';
+      const conf = score >= 89 ? 'High' : 'Medium';
+
+      document.getElementById('res-pair').textContent = `${selectedPair.flag} ${selectedPair.name}`;
+      document.getElementById('res-broker-badge').textContent = currentBroker.toUpperCase();
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-payout').textContent = payout;
+      document.getElementById('res-expiry').textContent = selectedTf.secs >= 60 ? (selectedTf.secs / 60) + 'm' : selectedTf.secs + 's';
+      document.getElementById('res-conf-label').textContent = conf;
+      document.getElementById('res-conf-sub').textContent = `${conf} Confidence`;
+
+      const dirBox = document.getElementById('res-dir-box');
+      const dirText = document.getElementById('res-dir-text');
+      const ctaBtn = document.getElementById('res-cta-btn');
+
+      if (isCall) {
+        dirBox.className = 'rounded-2xl p-4 bg-emerald-50 border border-emerald-200 flex items-center justify-between';
+        dirText.className = 'text-2xl font-black text-emerald-600'; dirText.textContent = '↗ CALL';
+        ctaBtn.className = 'w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20';
+        document.getElementById('res-analysis').textContent = `Bullish momentum confirmation on ${selectedPair.name}; buyers active for ${selectedTf.label} CALL setup.`;
+      } else {
+        dirBox.className = 'rounded-2xl p-4 bg-rose-50/70 border border-rose-100 flex items-center justify-between';
+        dirText.className = 'text-2xl font-black text-rose-600'; dirText.textContent = '↘ PUT';
+        ctaBtn.className = 'w-full py-3.5 rounded-2xl bg-rose-600 text-white font-extrabold text-sm shadow-md shadow-rose-600/20';
+        document.getElementById('res-analysis').textContent = `Bearish engulfing candle on ${selectedPair.name}; sellers active for ${selectedTf.label} PUT setup.`;
+      }
+
+      document.getElementById('result-modal').classList.remove('hidden'); document.getElementById('result-modal').classList.add('flex');
+      recentFeed.unshift({ type: 'pending', flag: selectedPair.flag, pair: `${selectedPair.name} ${isCall ? 'CALL' : 'PUT'}` });
+      completedCount += 1; document.getElementById('completed-count').textContent = completedCount;
+      renderFeed();
+
+      clearInterval(tradeTimer);
+      const total = selectedTf.secs; let rem = total;
+      const timerEl = document.getElementById('res-timer'), progEl = document.getElementById('res-progress'), badgeEl = document.getElementById('res-entry-badge');
+
+      const tick = () => {
+        const formatted = formatTime(rem);
+        timerEl.textContent = formatted; ctaBtn.textContent = `🔥 Take Trade in ${formatted}`;
+        progEl.style.width = `${Math.max(0, (rem / total) * 100)}%`;
+        badgeEl.textContent = rem <= 2 ? '🔒 ENTRY CLOSED' : '🔓 ENTRY OPEN';
+        badgeEl.className = rem <= 2 ? 'text-rose-600' : 'text-emerald-600';
+      };
+      tick();
+      tradeTimer = setInterval(() => { rem -= 1; if (rem <= 0) { clearInterval(tradeTimer); rem = 0; tick(); return; } tick(); }, 1000);
+    }
+
+    function closeResultModal() { clearInterval(tradeTimer); document.getElementById('result-modal').classList.add('hidden'); document.getElementById('result-modal').classList.remove('flex'); }
+
+    function renderFeed() {
+      document.getElementById('results-feed').innerHTML = recentFeed.slice(0, 6).map(item => item.type === 'pending'
+        ? `<div class="soft-card rounded-2xl p-3.5 flex items-center justify-between"><div class="font-bold text-xs text-slate-900">${item.flag} ${item.pair}</div><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-[10px]">PENDING</span></div>`
+        : `<div class="soft-card rounded-2xl p-3.5 flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-sm">🏆</div><div><div class="text-[10px] font-extrabold text-emerald-600">● LIVE WIN</div><div class="font-bold text-xs text-slate-900">${item.flag} ${item.text}</div><div class="text-[10px] text-slate-400 font-mono-num">ID: ${item.id}</div></div></div><span class="font-mono-num font-black text-emerald-600 text-xs">${item.pct}</span></div>`
+      ).join('');
+    }
+
+    renderFeed(); renderTfGrid(); renderPairList();
+
+    const savedPw = localStorage.getItem('twa_session_pw');
+    if (savedPw) {
+      const res = evaluatePassword(savedPw);
+      if (res.valid) {
+        document.getElementById('password-gate').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        document.getElementById('plan-label').textContent = res.label;
+      } else {
+        lockApp();
+        showGateError(res.reason);
+      }
+    }
+  </script>
+</body>
+</html>
